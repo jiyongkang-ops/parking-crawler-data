@@ -36,7 +36,7 @@ export function mergeFees(list) {
 
 /** 曜日の区分の名前をそろえる（【月～金】→ 月~金・「平日」→ 平日）。見当たらなければ null */
 export function scopeOf(label) {
-  const t = han(strip(label)).replace(/[【】\[\]]/g, " ").replace(/\s+/g, "").replace(/月[-ー−~]金/g, "月~金").replace(/月[-ー−~]土/g, "月~土");
+  const t = han(strip(label)).replace(/[【】\[\]]/g, " ").replace(/\s+/g, "").replace(/月[-ー−－‐~]金/g, "月~金").replace(/月[-ー−－‐~]土/g, "月~土");
   const m = t.match(/(全日|毎日|平日|月~金|月~土|月~日|土日祝日?|土日祝|土曜|日曜|日祝|日・?祝|土・?日・?祝|休日|祝日|土日)/);
   return m ? m[1].replace(/・/g, "") : null;
 }
@@ -71,8 +71,9 @@ export function feeFromLines(lines, { scope: scope0 = "全日", section = null }
 export function linesOf(html) {
   return String(html ?? "").replace(/<!--[\s\S]*?-->/g, " ")
     // 金額が文字の飾りの区切りをまたいでいる（「最大料金3</span><span>00円」。パークジャパン 2026-11-28）。区切りを空白にすると「00円」＝0円と読むので、
-    // 数字と「数字…円」の間の飾りの区切りは詰める。時刻（「8:00</span><span>200円」）の後ろは詰めない
-    .replace(/(?<![:：]\d?)(\d)(?:\s*<\/?(?:span|font|b|strong|em|i|u|small)\b[^>]*>\s*)+(?=\d[\d,]*\s*円)/gi, "$1")
+    // 数字と「数字…円」の間の飾りの区切りは詰める。時刻（「8:00</span><span>200円」）の後ろは詰めない。
+    // 区切りが桁の「,」の前後にあるもの（「24時間2</span><span>,000円」。パークジャパン 2026-11-29）も同じく詰める
+    .replace(/(?<![:：]\d?)(\d[,，]?)(?:\s*<\/?(?:span|font|b|strong|em|i|u|small)\b[^>]*>\s*)+(?=[,，]?\d[\d,，]*\s*円)/gi, "$1")
     .split(/<br\s*\/?>|<\/p>|<\/li>|<\/div>|\r?\n/i).map((x) => strip(x)).filter(Boolean);
 }
 
