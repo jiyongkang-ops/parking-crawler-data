@@ -184,6 +184,22 @@ test("パークジャパン: 「24時間2</span><span>,000円」を0円と読ま
   assert.deepEqual(linesOf("最大料金24時間2,</span><span>000円<br>20:00</span><span>,400円"), ["最大料金24時間2,000円", "20:00 ,400円"]);
 });
 
+// 2026-11-29 東京からの3回目でも0円のままだった4件（金額が3つ以上に分かれる・「円」だけ別の飾り・桁の区切りが「.」）
+test("パークジャパン: 金額が3つ以上に分かれていても（「3</span><span>00</span><span>円」）、桁の区切りが「.」でも（「1.200円」）正しく読む", () => {
+  const a = parseParkjapanDetail(fx("parkjapan-1001546.html"), { id: "1001546" });
+  assert.deepEqual(maxes(a), ["月~土 20:00-8:00 最大=300", "月~土 最大料金24時間=1300", "日祝 20:00-8:00 最大=300", "日祝 最大料金24時間=1000"]);
+  const b = parseParkjapanDetail(fx("parkjapan-1001478.html"), { id: "1001478" });
+  assert.deepEqual(maxes(b), ["全日 8:00-20:00 最大=600", "全日 8:00-20:00 最大=500", "全日 20:00-8:00 最大=300"]);
+  const c = parseParkjapanDetail(fx("parkjapan-1001123.html"), { id: "1001123" });
+  assert.deepEqual(maxes(c), ["全日 8:00-20:00 最大=1200", "全日 8:00-20:00 最大=1000", "全日 20:00-8:00 最大=400"]);
+  const d = parseParkjapanDetail(fx("parkjapan-1001257.html"), { id: "1001257" });
+  assert.deepEqual(maxes(d), ["全日 20:00-8:00 最大=400", "全日 最大料金24時間=900", "全日 最大料金24時間=800"]);
+  // 0円の最大料金は1つも無い
+  for (const r of [a, b, c, d]) assert.ok(!r.maxFees.some((m) => m.amountYen === 0));
+  // 空白をはさむ別々の語は詰めない（5300円 と読まない）。小数（1.5時間）は桁の区切りにしない
+  assert.deepEqual(linesOf("№5 <span>300円</span><br>1.5時間 <b>1.000</b>円<br>最大料金1,300</span><span>円"), ["№5 300円", "1.5時間 1,000円", "最大料金1,300円"]);
+});
+
 test("Park1st.: 月極の段（月額・保証金）は読まない。保証金を最大料金にしない", () => {
   const a = parsePark1stDetail(fx("park1st-125.html"), { url: "https://park1st.jp/system/Parkings/detail/125/1/1/x/y/z" });
   assert.deepEqual(units(a), ["全日 8:00-21:00 60分200", "全日 21:00-8:00 60分100"]);
