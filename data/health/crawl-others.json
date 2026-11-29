@@ -1,20 +1,18 @@
 {
- "at": "2026-11-29T01:36:19.044Z",
+ "at": "2026-11-29T07:09:47.487Z",
  "workflow": "crawl-others",
  "only": "mkp,thepark",
  "targets": [
   {
    "op": "mkp",
    "label": "名鉄協商",
-   "ok": true,
-   "n": 195,
-   "reason": null,
-   "tried": 200,
+   "ok": false,
+   "n": 0,
+   "reason": "robots.txt が HTTP 403（断られている）。この回は打ち切り",
+   "kind": "blocked",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 195,
-    "302": 5
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-11-29T01:36:19.044Z"
   },
   {
@@ -26,6 +24,7 @@
    "kind": "parse",
    "mode": "map",
    "statusCounts": {
+    "200": 4,
     "404": 1
    }
   }
