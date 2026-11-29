@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T13:36:56.681Z",
+ "at": "2026-11-29T01:36:19.044Z",
  "workflow": "crawl-others",
  "only": "mkp,thepark",
  "targets": [
@@ -7,15 +7,15 @@
    "op": "mkp",
    "label": "名鉄協商",
    "ok": true,
-   "n": 199,
+   "n": 195,
    "reason": null,
    "tried": 200,
    "noName": 0,
    "statusCounts": {
-    "200": 199,
-    "302": 1
+    "200": 195,
+    "302": 5
    },
-   "lastOkAt": "2026-11-28T13:36:56.681Z"
+   "lastOkAt": "2026-11-29T01:36:19.044Z"
   },
   {
    "op": "thepark",
