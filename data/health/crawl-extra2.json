@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T07:05:18.126Z",
+ "at": "2026-11-29T19:05:17.310Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -15,14 +15,14 @@
    "op": "jqparks",
    "label": "JQパークス",
    "ok": true,
-   "n": 398,
+   "n": 400,
    "reason": null,
    "tried": 400,
-   "noName": 2,
+   "noName": 0,
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "parknet",
@@ -57,35 +57,35 @@
     "failed": 0,
     "withCap": 547
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 249,
+   "n": 237,
    "reason": null,
    "tried": 250,
    "noName": 0,
    "statusCounts": {
-    "200": 249,
-    "network": 1
+    "200": 237,
+    "network": 13
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "trustpark",
    "label": "トラストパーク",
    "ok": true,
-   "n": 244,
+   "n": 256,
    "reason": null,
    "tried": 260,
    "noName": 0,
-   "skipped": 16,
    "statusCounts": {
-    "200": 260
+    "200": 256,
+    "network": 4
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "fruitpark",
@@ -98,7 +98,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "izumipark",
@@ -111,7 +111,7 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "yourspark",
@@ -124,7 +124,7 @@
    "statusCounts": {
     "200": 140
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   },
   {
    "op": "keiseipark",
@@ -137,7 +137,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-11-29T07:05:18.126Z"
+   "lastOkAt": "2026-11-29T19:05:17.310Z"
   }
  ]
 }
