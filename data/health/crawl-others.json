@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T01:09:49.715Z",
+ "at": "2026-12-01T07:10:12.278Z",
  "workflow": "crawl-others",
  "only": "mkp,thepark",
  "targets": [
@@ -24,6 +24,7 @@
    "kind": "parse",
    "mode": "map",
    "statusCounts": {
+    "200": 4,
     "404": 1
    }
   }
