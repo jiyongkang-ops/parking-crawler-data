@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T01:10:08.052Z",
+ "at": "2026-12-02T07:27:47.648Z",
  "workflow": "crawl-others",
  "only": "mkp,thepark",
  "targets": [
@@ -18,14 +18,17 @@
   {
    "op": "thepark",
    "label": "ザ・パーク",
-   "ok": false,
-   "n": 400,
-   "reason": "地図の口（5回目）: HTTP 404（400物件まで読んだ・続きは次の回に残りの範囲から）",
-   "kind": "parse",
+   "ok": true,
+   "n": 4377,
+   "reason": null,
    "mode": "map",
    "statusCounts": {
-    "404": 1
-   }
+    "200": 191,
+    "404": 59,
+    "500": 3
+   },
+   "retried": 3,
+   "lastOkAt": "2026-12-02T07:27:47.648Z"
   }
  ]
 }
