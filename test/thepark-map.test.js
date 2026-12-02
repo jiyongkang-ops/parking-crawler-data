@@ -91,6 +91,49 @@ test("地図の口: 取れない範囲は飛ばして最後に読み直す。続
   assert.match(r2.log, /前の回の続きから読む（地図の口）/);
 });
 
+// 本物の地図の口は、駐車場が1件も無い範囲（海の上など）で 404 を返す（2026-11-30〜12-02 に南東の範囲で毎回止まっていた）
+test("地図の口: 駐車場の無い範囲の 404 は空として先へ進み、全国を読み切る。前の回に止まった所からも進める", () => {
+  const lots = lotsOf(330);
+  const { routes, boxes } = mapRoutes(lots);
+  const empties = boxes.filter((b) => answer(lots, b).length === 0);
+  assert.ok(empties.length > 0);                         // 見本にも空の範囲がある
+  const r404 = { ...routes };
+  for (const b of empties) r404[mapUrl(b)] = { status: 404 };
+  const all = { ...r404, ...pageRoutes(lots) };
+  const r = runCrawl({ env: ENV, routes: all });
+  assert.deepEqual(mapCalls(r), boxes.map(mapUrl));
+  assert.deepEqual([r.health[0].ok, r.health[0].n, r.health[0].mode], [true, 330, "map"]);
+  assert.match(r.log, new RegExp(`駐車場の無い範囲（404）${empties.length}か所は空として進んだ`));
+  assert.equal(fs.existsSync(path.join(r.dir, "data/thepark-list-progress.json")), false);
+  // 前の回に 404 で止まって続きが残っている形（今の本番と同じ）から、残りの範囲を読んで最後まで行ける
+  const at = boxes.findIndex((b) => b.join() === empties[0].join());
+  const pushed = new Set(), ids = new Set();
+  for (const b of boxes.slice(0, at)) {
+    const ans = answer(lots, b);
+    for (const x of ans) ids.add(x.facility_id);
+    if (ans.length >= MAP_CAP) for (const c of splitBox(b)) pushed.add(c.join());
+  }
+  const queue = boxes.slice(at).filter((b) => pushed.has(b.join()));
+  assert.equal(queue[0].join(), empties[0].join());
+  const r2 = runCrawl({ env: ENV, files: { "data/thepark-list-progress.json": JSON.stringify({ startedAt: new Date().toISOString(), mode: "map", next: at, hidden: 0, queue, skippedBoxes: [], ids: [...ids] }) }, routes: all });
+  assert.match(r2.log, /前の回の続きから読む（地図の口）/);
+  assert.deepEqual(mapCalls(r2), boxes.slice(at).map(mapUrl));
+  assert.deepEqual([r2.health[0].ok, r2.health[0].n, r2.health[0].mode], [true, 330, "map"]);
+});
+
+test("地図の口: 一覧の件数と比べられないのに 404 が半分を超えたら、一覧の口で読み直す", () => {
+  const lots = lotsOf(330);   // 100件を超えて全国の範囲が4つに分かれる
+  const { routes, boxes } = mapRoutes(lots);
+  const r404 = { ...routes };
+  for (const b of boxes.slice(1)) r404[mapUrl(b)] = { status: 404 };
+  const pages = pageRoutes(lots);
+  // 1ページ目は最初の3回読めない（件数を比べられない）→ 一覧の口で読み直すときは読める
+  const p0 = pages[listUrl(0)];
+  const r = runCrawl({ env: ENV, routes: { ...r404, ...pages, [listUrl(0)]: [{ status: 500 }, { status: 500 }, { status: 500 }, p0, p0, p0] } });
+  assert.match(r.log, /404 で、一覧の件数とも比べられなかった。一覧の口で読み直す/);
+  assert.deepEqual([r.health[0].ok, r.health[0].n, r.health[0].mode], [true, 330, "pages"]);
+});
+
 test("地図の口が無い（404）・件数が一覧と合わないときは、一覧の口で読み直す", () => {
   const lots = lotsOf(60);
   const r = runCrawl({ env: ENV, routes: { ...pageRoutes(lots), [mapUrl(JAPAN_BOX)]: { status: 404 } } });
