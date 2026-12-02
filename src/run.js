@@ -1194,7 +1194,7 @@ async function main() {
         const queue = p ? [...p.queue] : [JAPAN_BOX];
         const skippedBoxes = [...(p?.skippedBoxes ?? [])];
         const startDone = p?.next ?? 0;
-        let done = startDone, failRun = 0, skippedNow = 0, capped = 0, stop = null, stopKind = null;
+        let done = startDone, failRun = 0, skippedNow = 0, capped = 0, empty = 0, stop = null, stopKind = null;
         if (p) console.log(`[thepark] 前の回の続きから読む（地図の口）: 残り${queue.length}か所（${p.startedAt} に読み始めた分・${ids.size}物件まで読んである）`);
         const save = () => writeProgress(progFile, { startedAt, mode: "map", next: done, hidden: hid, queue, skippedBoxes, ids: [...ids] });
         const MIN = 0.002;   // これより小さい範囲は分けない（約200m。そこでも100件なら取りこぼしとして知らせる）
@@ -1215,6 +1215,9 @@ async function main() {
             }
             // 最初の1回から形が違う・口が無い（404・410。作り替え）なら、一覧の口で読み直す（robots.txt で断られたときは同じ origin なので止める）
             if (done === 0 && !p && (r.kind === "parse" || /^HTTP 4(04|10)$/.test(r.why))) return { unusable: `地図の口: ${r.why}` };
+            // 駐車場が1件も無い範囲（海の上など）は 404 が返る（2026-11-30〜12-02、南東の範囲 北緯20〜33・東経138〜154 で毎回止まっていた）。
+            // 空の範囲として先へ進む。口そのものが無くなっていれば、最後に一覧の件数と合わず一覧の口で読み直すので取りこぼさない
+            if (r.why === "HTTP 404") { queue.shift(); done++; failRun = 0; empty++; continue; }
             if (!allowSkip) { queue.shift(); left.push(box); continue; }
             if (r.transient && failRun < 1 && skippedNow < maxSkip) {
               queue.shift(); skippedBoxes.push(box); failRun++; skippedNow++;
@@ -1238,9 +1241,13 @@ async function main() {
         // 一覧の件数と合うか（一覧の口の1ページ目を1回だけ）
         const lr = await fetchJson(theparkListUrl(0), "一覧の1ページ目", parseTheparkPage);
         const total = lr.data?.total ?? null;
-        if (capped || left.length || (total && ids.size + hid < total * 0.98)) {
+        if (empty) console.log(`  ザ・パーク 地図の口: 駐車場の無い範囲（404）${empty}か所は空として進んだ`);
+        // 件数を比べられないのに、空（404）が読んだ範囲の半分を超える＝口そのものが無くなったかもしれないので、一覧の口で読み直す
+        const tooEmpty = !total && empty * 2 > done - startDone;
+        if (capped || left.length || tooEmpty || (total && ids.size + hid < total * 0.98)) {
           const why = capped ? `地図の口: 約200m の範囲でも100件返る所が${capped}か所あった`
             : left.length ? `地図の口: ${left.length}か所が取れなかった`
+            : tooEmpty ? `地図の口: ${done - startDone}回のうち${empty}回が 404 で、一覧の件数とも比べられなかった`
             : `地図の口で読めたのは${ids.size}件（閉じた・番号の無い${hid}件を除く）・一覧は${total}件`;
           return { unusable: why, ids };
         }
