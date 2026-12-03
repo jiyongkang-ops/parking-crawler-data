@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T19:13:15.895Z",
+ "at": "2026-12-03T07:41:12.895Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -17,12 +17,12 @@
    "ok": true,
    "n": 400,
    "reason": null,
-   "tried": 400,
-   "noName": 0,
+   "tried": 403,
+   "noName": 3,
    "statusCounts": {
-    "200": 400
+    "200": 403
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "parknet",
@@ -37,7 +37,7 @@
    "statusCounts": {
     "200": 108
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "mecparks",
@@ -63,20 +63,21 @@
     "failed": 0,
     "withCap": 546
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 250,
+   "n": 248,
    "reason": null,
    "tried": 250,
    "noName": 0,
+   "skipped": 2,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "trustpark",
@@ -90,7 +91,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "fruitpark",
@@ -103,7 +104,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "izumipark",
@@ -116,21 +117,20 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
    "ok": true,
-   "n": 138,
+   "n": 140,
    "reason": null,
    "tried": 140,
    "noName": 0,
    "statusCounts": {
-    "200": 138,
-    "502": 2
+    "200": 140
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   },
   {
    "op": "keiseipark",
@@ -143,7 +143,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-02T19:13:15.895Z"
+   "lastOkAt": "2026-12-03T07:41:12.895Z"
   }
  ]
 }
