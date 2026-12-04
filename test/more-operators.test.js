@@ -63,6 +63,39 @@ test("パークジャパン: 位置は一覧の地図から・詳細は「月-�
   assert.deepEqual([units(s), maxes(s)], [["全日 全日 30分200"], ["全日 20:00-8:00 最大=300", "全日 最大料金24時間=1200"]]);
 });
 
+// 2026-12-05 見直し: 地図の一覧に載っているのに、詳しいページが相手先の警告だけの空のページ（825件中31件・いつも同じ 8,477バイト）。
+// 「名前が読めない」として毎回取り直し、取りに行った日だけ進めていた。掲載が止まった物件として寝かせる
+const PJ_EMPTY = `<html><head><title>時間貸駐車場(コインパーキング)</title></head><body>
+<br />
+<b>Warning</b>:  Undefined variable $v_parkname in <b>.../search/parkinginfo.php</b> on line <b>7</b><br />
+<div class="footer">本社 東京都…</div>
+<br />
+<b>Warning</b>:  Undefined variable $v_parkname in <b>.../search/parkinginfo.php</b> on line <b>41</b><br />
+</body></html>`;
+
+test("パークジャパン: 中身が空のページ（Undefined variable $v_parkname だけ）は名前の読めない物件にせず、寝かせる", () => {
+  const r = parseParkjapanDetail(PJ_EMPTY, { id: "1000894" });
+  assert.equal(r.skip, "物件の中身が空のページ（掲載が止まっている）");
+  assert.equal(r.name, null);
+  // 警告が無いだけの、名前の読めないページは今までどおり（寝かせない。ページの作りの変更に気づけるように）
+  assert.equal(parseParkjapanDetail("<html><body><p>x</p></body></html>", { id: "1" }).skip, undefined);
+  // 名前の読めるページに同じ警告が混じっていても寝かせない
+  assert.equal(parseParkjapanDetail(fx("parkjapan-1000021.html").replace("</body>", "Undefined variable $v_parkname</body>"), { id: "1000021" }).skip, undefined);
+
+  // 通しの巡回: 空のページの物件は閉鎖と同じ印（GONE）で寝かせ、記録も「名前が読めない」も出さない
+  const pjIds = parseParkjapanList(fx("parkjapan-list.html")).map((x) => x.id);
+  const [emptyId, ...rest] = pjIds;
+  const ok = (body) => ({ status: 200, body });
+  const routes = { [PJ_LIST]: ok(fx("parkjapan-list.html")), [pjUrl(emptyId)]: ok(PJ_EMPTY),
+    ...Object.fromEntries(rest.map((id) => [pjUrl(id), ok(fx("parkjapan-1000021.html"))])) };
+  const run = runCrawl({ env: { CRAWL_ONLY: "parkjapan", ROLLING_PER_RUN: "10" }, routes });
+  const h = run.health.find((x) => x.op === "parkjapan");
+  assert.deepEqual([h.ok, h.n, h.noName], [true, rest.length, 0], h.reason);
+  const state = JSON.parse(fs.readFileSync(`${run.dir}/data/parkjapan-crawl-state.json`, "utf8"));
+  assert.match(String(state[emptyId]), /^GONE\|/);
+  assert.ok(!run.rows.some((x) => x.parkId === emptyId));
+});
+
 test("フルーツパーク: 1行に2つの組・昼間最大は同じ行の時間帯・年末年始などの特別な日は読まない", () => {
   const r = parseFruitDetail(fx("fruitpark-parking.html"), { id: "parking" });
   assert.deepEqual(head(r), ["fruitpark", "parking", "フルーツパーク京都神明町", "京都市上京区御前通今出川上る三丁目神明町", 35.0344650018101, 135.73590589750907, 2]);
@@ -207,4 +240,23 @@ test("Park1st.: 月極の段（月額・保証金）は読まない。保証金�
   const b = parsePark1stDetail(fx("park1st-84.html"), { url: "https://park1st.jp/system/Parkings/detail/84/1/1/x/y/z" });
   assert.deepEqual(maxes(b), ["全日 当日最大=1000"]);
   assert.ok(![...a.maxFees, ...b.maxFees].some((m) => m.amountYen >= 10000));
+});
+
+// 2026-12-05 見直し: 使い回した接続を相手が先に閉じていた（UND_ERR_SOCKET）ときは、間をあけて1回だけ送り直す。
+// SANパークは1回250件のうち最大16件がこれで取れず、次の回の取り直しに回っていた
+test("接続が相手に閉じられた（UND_ERR_SOCKET）ページは1回だけ送り直す。ほかの通信の失敗は送り直さない", () => {
+  const pjIds = parseParkjapanList(fx("parkjapan-list.html")).map((x) => x.id);
+  const [a, b, ...rest] = pjIds;
+  const ok = (body) => ({ status: 200, body });
+  const page = ok(fx("parkjapan-1000021.html"));
+  const routes = { [PJ_LIST]: ok(fx("parkjapan-list.html")), ...Object.fromEntries(rest.map((id) => [pjUrl(id), page])),
+    [pjUrl(a)]: [{ throw: "UND_ERR_SOCKET" }, page],          // 1回目だけ切れる → 送り直して取れる
+    [pjUrl(b)]: [{ throw: "ECONNRESET" }, page] };            // 送り直さない（次の回に取り直す）
+  const r = runCrawl({ env: { CRAWL_ONLY: "parkjapan", ROLLING_PER_RUN: "10" }, routes });
+  const n = (u) => r.calls.filter((x) => x === u).length;
+  assert.deepEqual([n(pjUrl(a)), n(pjUrl(b))], [2, 1]);
+  assert.ok(r.rows.some((x) => x.parkId === a));
+  assert.ok(!r.rows.some((x) => x.parkId === b));
+  const h = r.health.find((x) => x.op === "parkjapan");
+  assert.deepEqual([h.n, h.statusCounts?.network], [rest.length + 1, 1]);
 });

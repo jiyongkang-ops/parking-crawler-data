@@ -88,6 +88,12 @@ export function parseParkjapanDetail(html, { id, label, listMeta } = {}) {
     maxFees: fees.maxFees,
     sourceUrl: detailUrl(id),
   };
+  // 地図の一覧には載っているのに、詳しいページの中身が空（相手先のプログラムの警告「Undefined variable $v_parkname」だけ）。
+  // 2026-12 時点で 825件中 31件がいつ取っても同じ空のページ（8,477バイト）で、以前は「名前が読めない」として毎回取り直し、
+  // 取りに行った日だけ進めていた（前に料金を記録した 上目黒第8・京都船鉾町第1 は、古い料金のまま「最近確かめた」物件に見えていた）。
+  // 掲載が止まった物件として寝かせる（閉鎖と同じく30〜60日後に見直す。Advisor の相場からも外れる）。
+  // 相手先の全体の不調で全ページが空になったときは、一斉の閉鎖の歯止め（run.js の tripIfMassGone）で印を戻して打ち切る
+  if (!name && /Undefined variable\s+\$v_parkname/.test(page)) return { ...rec, skip: "物件の中身が空のページ（掲載が止まっている）" };
   // 車の料金の欄が無い（バイクだけの区画）
   if (name && !feeCell && cellOf(art, /バイク/)) return { ...rec, skip: "車の区画が無い（バイクだけ）" };
   return rec;

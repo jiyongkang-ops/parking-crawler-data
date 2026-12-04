@@ -99,3 +99,14 @@ test("robots.txt で断られた・4xx は取り直さず、すぐ止める", ()
   assert.deepEqual(proxyCalls(rb), []);
   assert.deepEqual([rb.health[0].ok, rb.health[0].kind], [false, "blocked"]);
 });
+
+// 2026-12-05 見直し: 今日もう全部取れていて飛ばした回にも、health にザ・パークの行を残す。以前は飛ばした回の health から
+// ザ・パークが消え（1日3回のうち後の2回）、最後に取れた日（lastOkAt）も引き継がれなかった
+test("今日もう全部取れている回は取りに行かないが、health には「取れている」行を残す（件数は今の一覧）", () => {
+  const files = { "data/thepark-crawl-state.json": JSON.stringify({ "TP-00001": today, "TP-00002": today }), "data/thepark-ids.txt": "TP-00001\nTP-00002\n" };
+  const r = runCrawl({ env: { CRAWL_ONLY: "thepark", THEPARK_MODE: "pages" }, files, routes: pagesOf(ids50) });
+  assert.deepEqual(proxyCalls(r), []);
+  const h = r.health.find((x) => x.op === "thepark");
+  assert.deepEqual([h?.ok, h?.n, h?.label, h?.cached], [true, 2, "ザ・パーク", today]);
+  assert.ok(h.lastOkAt);
+});
