@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T19:13:04.605Z",
+ "at": "2026-12-05T07:13:35.925Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -22,7 +22,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "parknet",
@@ -37,7 +37,7 @@
    "statusCounts": {
     "200": 108
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "mecparks",
@@ -63,23 +63,23 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 227,
+   "n": 236,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 6,
+   "skipped": 9,
    "statusCounts": {
-    "200": 233,
+    "200": 245,
     "404": 2,
-    "network": 15
+    "network": 3
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "trustpark",
@@ -92,7 +92,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "fruitpark",
@@ -105,7 +105,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "izumipark",
@@ -118,21 +118,20 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
    "ok": true,
-   "n": 139,
+   "n": 140,
    "reason": null,
    "tried": 140,
    "noName": 0,
    "statusCounts": {
-    "200": 139,
-    "502": 1
+    "200": 140
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   },
   {
    "op": "keiseipark",
@@ -145,7 +144,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-04T19:13:04.605Z"
+   "lastOkAt": "2026-12-05T07:13:35.925Z"
   }
  ]
 }
