@@ -157,13 +157,24 @@ const originOf = (u) => `${u.protocol}//${u.host}`;
 
 /** 1回だけ送る（転送は追わない）。間隔は呼ぶ側で取る */
 /** timeoutMs … この取得だけの待ちの上限（大きな1ファイルを読む社用。Dパーキングの約53MB。2026-11-27）。無ければ config.timeoutMs */
-async function fetchOnce(url, timeoutMs) {
-  return fetch(url, {
+/** minDelay … 下の取り直しの前にあける間隔（いつもの間隔と同じ） */
+async function fetchOnce(url, timeoutMs, minDelay = config.minDelayMs) {
+  const once = () => fetch(url, {
     headers: { "User-Agent": config.userAgent, "Accept-Language": "ja,en;q=0.8" },
     signal: AbortSignal.timeout(timeoutMs ?? config.timeoutMs),
     redirect: "manual",
   });
+  try { return await once(); }
+  catch (e) {
+    // 使い回した接続を相手が先に閉じていた（UND_ERR_SOCKET「other side closed」）。答えを受け取る前に切れたので、
+    // いつもの間隔をあけて新しい接続で1回だけ送り直す。SANパークは4秒おきの取得のたびに接続の持ち時間の境目に当たり、
+    // 1回250件のうち最大16件がこれで取れず、次の回の取り直しに回っていた（2026-12-05 見直し）。2回目も切れたら今までどおり失敗
+    if (sockClosed(e)) { await pace(minDelay); return once(); }
+    throw e;
+  }
 }
+/** 接続が相手に閉じられた（送った要求に答えが来る前）。それ以外の通信の失敗（届かない・時間切れ・断られた）は取り直さない */
+export const sockClosed = (e) => (e?.cause?.code ?? null) === "UND_ERR_SOCKET";
 
 // 節度を守って 1 件取得する。
 // opts.minDelay でこの取得のアクセス間隔を上書き（事業者ごとの配慮に使う）。
@@ -196,7 +207,7 @@ export async function politeFetch(url, opts = {}) {
 
   // 3) 取得。転送は1回ずつたどる
   let cur = start;
-  let res = await fetchOnce(cur.href, opts.timeoutMs);
+  let res = await fetchOnce(cur.href, opts.timeoutMs, minDelay);
   for (let hop = 0; opts.redirect !== "manual" && isRedirect(res.status) && res.headers.get("location"); hop++) {
     const location = res.headers.get("location");
     await res.text().catch(() => "");   // 転送の本文は読まずに捨てる（接続を返すため）
@@ -222,7 +233,7 @@ export async function politeFetch(url, opts = {}) {
     }
     await pace(minDelay);
     cur = next;
-    res = await fetchOnce(cur.href, opts.timeoutMs);
+    res = await fetchOnce(cur.href, opts.timeoutMs, minDelay);
   }
   const html = await bodyText(res, opts.encoding);
   const moved = cur.host !== start.host ? { movedTo: cur.href } : {};

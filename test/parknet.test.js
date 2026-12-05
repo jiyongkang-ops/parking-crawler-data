@@ -118,6 +118,18 @@ test("10件以下の市区は1ページだけ（リクエストは増えない�
   }
 });
 
+// 2026-12-05 見直し: 旭川市の「パークネット旭川3条通6丁目」は番号に「-」が入る（detail_j1-0555）。読み落として
+// 「総件数6件のうち5件」になり、一覧全体が「全部は取れていない」扱いで、物件ごとの記録が一度も書けていなかった
+test("番号に「-」が入る物件（detail_j1-0555）も読む。旭川市の6件がそろい、総件数より少ない市区にならない", async () => {
+  const ids = ["j10254", "j10537", "j10541", "j1-0555", "j10545", "j10564"];
+  const rows = parseParknetList(cityPage({ total: 6, ids }));
+  assert.deepEqual(rows.map((r) => r.parkId), ids);
+  assert.equal(rows[3].sourceUrl, "https://parknet.shinmaywa.co.jp/parknet/search/detail_j1-0555.html");
+  stubFetch(cityRoutes("01", "旭川市", 6, { ids }));
+  const r = await crawlParknetCity("01", "旭川市", { onPage: () => {} });
+  assert.deepEqual([r.got, r.total, r.short], [6, 6, false]);
+});
+
 test("途中のページが取れない（503）ときは、そこまでの物件を渡してその市区だけ止める。取れなかったページの先へは行かない", async () => {
   const routes = cityRoutes("01", "札幌市中央区", 59);
   routes[cityListUrl("01", "札幌市中央区", 30)] = { status: 503, body: "busy" };
