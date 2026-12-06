@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T19:12:28.609Z",
+ "at": "2026-12-06T18:47:41.624Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -14,13 +14,14 @@
   {
    "op": "jqparks",
    "label": "JQパークス",
-   "ok": true,
-   "n": 400,
-   "reason": null,
-   "tried": 400,
+   "ok": false,
+   "n": 0,
+   "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は HTTP 403）",
+   "kind": "blocked",
+   "tried": 8,
    "noName": 0,
    "statusCounts": {
-    "200": 400
+    "403": 8
    },
    "lastOkAt": "2026-12-05T19:12:28.609Z"
   },
@@ -28,16 +29,13 @@
    "op": "parknet",
    "label": "パークネット",
    "ok": true,
-   "n": 383,
-   "reason": "総件数より少なかった市区1",
+   "n": 384,
+   "reason": null,
    "pages": 108,
-   "shortCities": [
-    "旭川市"
-   ],
    "statusCounts": {
     "200": 108
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "mecparks",
@@ -63,22 +61,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 225,
+   "n": 244,
    "reason": null,
    "tried": 250,
    "noName": 0,
    "skipped": 6,
    "statusCounts": {
-    "200": 231,
-    "network": 19
+    "200": 250
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "trustpark",
@@ -91,7 +88,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "fruitpark",
@@ -104,7 +101,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "izumipark",
@@ -117,21 +114,20 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
    "ok": true,
-   "n": 139,
+   "n": 140,
    "reason": null,
    "tried": 140,
    "noName": 0,
    "statusCounts": {
-    "200": 139,
-    "502": 1
+    "200": 140
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   },
   {
    "op": "keiseipark",
@@ -144,101 +140,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
-  },
-  {
-   "op": "run",
-   "label": "巡回全体",
-   "ok": false,
-   "n": 0,
-   "reason": "SIGINT で止められました（巡回の手順の時間切れか、取り消し）"
-  }
- ],
- "failedAt": "2026-12-06T06:40:09.589Z",
- "partial": [
-  {
-   "op": "space24",
-   "label": "スペース二十四",
-   "ok": false,
-   "n": 0,
-   "reason": "停止中: 2026-10 先方が403で拒否。許可が出るまでアクセスしない",
-   "kind": "paused"
-  },
-  {
-   "op": "jqparks",
-   "label": "JQパークス",
-   "ok": true,
-   "n": 400,
-   "reason": null,
-   "tried": 400,
-   "noName": 0,
-   "statusCounts": {
-    "200": 400
-   }
-  },
-  {
-   "op": "parknet",
-   "label": "パークネット",
-   "ok": true,
-   "n": 383,
-   "reason": "総件数より少なかった市区1",
-   "pages": 108,
-   "shortCities": [
-    "旭川市"
-   ],
-   "statusCounts": {
-    "200": 108
-   }
-  },
-  {
-   "op": "mecparks",
-   "label": "三菱地所パークス",
-   "ok": true,
-   "n": 549,
-   "reason": null,
-   "pages": 98,
-   "rows": 605,
-   "skipped": {
-    "月極": 2,
-    "料金なし": 18,
-    "バイク": 28,
-    "駐輪場": 8
-   },
-   "statusCounts": {
-    "200": 98
-   },
-   "caps": {
-    "tried": 0,
-    "got": 0,
-    "unreadable": 0,
-    "failed": 0,
-    "withCap": 545
-   }
-  },
-  {
-   "op": "sanpark",
-   "label": "SANパーク",
-   "ok": true,
-   "n": 238,
-   "reason": null,
-   "tried": 250,
-   "noName": 0,
-   "skipped": 12,
-   "statusCounts": {
-    "200": 250
-   }
-  },
-  {
-   "op": "trustpark",
-   "label": "トラストパーク",
-   "ok": true,
-   "n": 260,
-   "reason": null,
-   "tried": 260,
-   "noName": 0,
-   "statusCounts": {
-    "200": 260
-   }
+   "lastOkAt": "2026-12-06T18:47:41.624Z"
   }
  ]
 }
