@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T13:09:24.663Z",
+ "at": "2026-12-06T01:28:22.839Z",
  "workflow": "crawl-others",
  "only": "mkp,thepark",
  "targets": [
@@ -11,6 +11,21 @@
    "reason": "一覧: mkp sitemap: robots.txt が HTTP 403（断られている）",
    "kind": "blocked",
    "lastOkAt": "2026-11-29T01:36:19.044Z"
+  },
+  {
+   "op": "thepark",
+   "label": "ザ・パーク",
+   "ok": true,
+   "n": 4379,
+   "reason": null,
+   "mode": "map",
+   "statusCounts": {
+    "200": 195,
+    "404": 59,
+    "500": 4
+   },
+   "retried": 4,
+   "lastOkAt": "2026-12-06T01:28:22.839Z"
   }
  ]
 }
