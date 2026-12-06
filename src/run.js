@@ -1152,7 +1152,16 @@ async function main() {
       const today = new Date().toISOString().slice(0, 10);
       let lastDone = null;
       try { lastDone = Object.values(JSON.parse(fs.readFileSync(listStateFiles("thepark").stateFile, "utf8"))).filter((v) => typeof v === "string").sort().pop() ?? null; } catch { /* まだ無い */ }
-      if (lastDone === today && process.env.PAGE_CACHE_MS !== "0") { console.log(`[cache] ザ・パーク全国 スキップ（今日は全部取れている）`); continue; }
+      if (lastDone === today && process.env.PAGE_CACHE_MS !== "0") {
+        console.log(`[cache] ザ・パーク全国 スキップ（今日は全部取れている）`);
+        // health にも「取れている」を残す（Dパーキングと同じ形）。以前は飛ばした回の health にザ・パークの行が無く、
+        // 1日3回のうち後の2回のファイルから消えていた（最後に取れた日 lastOkAt も引き継がれず、Advisor の朝の知らせの
+        // 「取れた事業者」にも出なかった。2026-12-05 見直し）
+        let n = 0;
+        try { n = fs.readFileSync(listStateFiles("thepark").idsFile, "utf8").split("\n").filter(Boolean).length; } catch { /* 無い */ }
+        hp("thepark", "ザ・パーク", true, n, null, { cached: lastDone });
+        continue;
+      }
       const progFile = progressFile("thepark");
       const prog = readProgress(progFile);
       const statusCounts = makeCounter();

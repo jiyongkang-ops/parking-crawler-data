@@ -57,7 +57,10 @@ export function parseParknetList(html) {
   const records = [];
   for (const raw of html.split('<div class="list_box">').slice(1)) {
     const chunk = raw.replace(/<!--[\s\S]*?-->/g, "");
-    const link = chunk.match(/href="\.\/detail_([a-z0-9]+)\.html"/i);
+    // 番号に「-」が入る物件がある（旭川市の「パークネット旭川3条通6丁目」は detail_j1-0555。2026-12-05 見直し）。
+    // 以前は英数字だけを読んでいたので、この物件を読み落とし、旭川市が毎回「総件数6件のうち5件」になって一覧全体が
+    // 「全部は取れていない」扱いになり、物件ごとの記録（一覧に最後に載っていた日）が一度も書けていなかった
+    const link = chunk.match(/href="\.\/detail_([a-z0-9][a-z0-9-]*)\.html"/i);
     if (!link) continue;
     const parkId = link[1];
     const name = pick(chunk, "list_name");
