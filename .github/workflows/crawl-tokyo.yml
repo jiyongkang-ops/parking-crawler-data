@@ -1,6 +1,6 @@
 # 日本の外（GitHub の米国のサーバー）からつながらない社を、Google Cloud の東京（Cloud Build）で巡回する（2026-11-28〜）。
 # 対象: コインパーク・パークジャパン・Park1st.（理由と決まりは scripts/tokyo-prepare.sh の先頭。本人「東京からとって」）。
-# 名乗り・robots.txt・間隔・1回の件数はふだんの巡回と同じ（src/run.js と config.js をそのまま東京で動かす）。走らせる場所だけが違う。
+# 名乗らない（User-Agent を送らない）・robots.txt・間隔・1回の件数はふだんの巡回と同じ（src/run.js と config.js をそのまま東京で動かす）。走らせる場所だけが違う。
 # 出力は別ファイル（data/prices-tokyo.jsonl・data/health/crawl-tokyo.json）にして push の衝突を避ける。
 # 起動は crawl.yml の dispatch ジョブ（JST 0時・12時）。Google Cloud への認証は Workload Identity（長期の鍵を置かない）で、
 # このファイル（main の crawl-tokyo.yml）からだけ通る（poc-aimo の github プールの parking-crawler-data プロバイダの条件）。

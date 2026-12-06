@@ -83,6 +83,14 @@ test("送るもの: 巡回の中身と対象の社の状態だけ（ほかの社
   assert.ok(!files.some((f) => f.startsWith("test/") || f.startsWith(".github/")));
 });
 
+test("送るもの: 止めている社の一覧（paused.json）があれば送る（東京の回でも同じく止める。2026-12-06〜）", () => {
+  const repo = fakeRepo();
+  fs.writeFileSync(path.join(repo, "paused.json"), '{"times":"x"}\n');
+  const { p, files } = prepare(repo);
+  assert.equal(p.status, 0, p.stderr);
+  assert.ok(files.includes("paused.json"), files.join(" "));
+});
+
 test("送るもの: 社の名前に変な文字があれば止める", () => {
   const { p } = prepare(fakeRepo(), { TOKYO_OPS: "coinpark,../x" });
   assert.notEqual(p.status, 0);

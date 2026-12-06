@@ -19,6 +19,8 @@ OPS=${TOKYO_OPS:-coinpark,parkjapan,park1st}
 mkdir -p "$DEST/data/health" "$DEST/scripts"
 cp -R src config.js package.json package-lock.json "$DEST/"
 cp scripts/tokyo-crawl.sh "$DEST/scripts/"
+# 止めている社の一覧（2026-12-06〜）。東京の回でも同じく止める
+if [ -e paused.json ]; then cp paused.json "$DEST/"; fi
 cp cloudbuild-tokyo.yaml "$DEST/"
 for op in ${OPS//,/ }; do
   case "$op" in *[!a-z0-9]*|"") echo "社の名前が正しくありません: $op" >&2; exit 2;; esac

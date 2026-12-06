@@ -2,7 +2,8 @@
 // - robots.txt を取得・解釈し、Disallow パスは絶対に踏まない
 // - robots.txt が 401・403（断られている）なら取りに行かない。届かない（通信の失敗・5xx）ときは10分見送る
 // - リクエスト間に最低 minDelayMs のスリープ（直列）
-// - 用途と連絡先を明記した User-Agent を必ず送る
+// - 名乗り（User-Agent）は送らない（2026-12-06 本人「何も名乗らないで欲しい」。送られるのは Node の既定の「node」）。
+//   ブラウザのふりはしない。robots.txt は「*」に加え、前に名乗っていた PitPortResearchBot あての決まりも守る（ROBOTS_TOKEN）
 // - ページキャッシュで短時間の再取得を防ぐ
 
 import { config } from "../config.js";
@@ -60,6 +61,10 @@ function parseRobots(txt) {
   return groups;
 }
 
+// robots.txt でどのグループに従うか。名乗りをやめたあとも、前の名前（PitPortResearchBot）あての決まりと、
+// いま送っている Node の既定（node）あての決まりに従う。どちらも無ければ「*」。名乗りをやめたことで、
+// 前の名前あての禁止をすり抜けないようにするため（2026-12-06）
+export const ROBOTS_TOKEN = "pitportresearchbot node";
 function rulesFor(groups, uaToken) {
   // 当ボット名に一致するグループがあれば優先、なければ "*" を使う
   const ua = uaToken.toLowerCase();
@@ -98,7 +103,7 @@ async function getRobots(origin) {
     if (mt) entry = { kind: "maintenance", rules: [], status: st, why: `メンテナンス中（「${mt}」・HTTP ${st}）`, title: mt };
     else if (res.ok) {
       const txt = await res.text();
-      entry = { kind: "ok", rules: rulesFor(parseRobots(txt), config.userAgent), status: st };
+      entry = { kind: "ok", rules: rulesFor(parseRobots(txt), ROBOTS_TOKEN), status: st };
     } else if (st === 401 || st === 403) entry = { kind: "blocked", rules: [], status: st };
     else if (st >= 500 || st === 429) entry = { kind: "unreachable", rules: [], status: st, why: `HTTP ${st}` };
     else entry = { kind: "none", rules: [], status: st };
@@ -160,7 +165,7 @@ const originOf = (u) => `${u.protocol}//${u.host}`;
 /** minDelay … 下の取り直しの前にあける間隔（いつもの間隔と同じ） */
 async function fetchOnce(url, timeoutMs, minDelay = config.minDelayMs) {
   const once = () => fetch(url, {
-    headers: { "User-Agent": config.userAgent, "Accept-Language": "ja,en;q=0.8" },
+    headers: { "Accept-Language": "ja,en;q=0.8" },   // 名乗り（User-Agent）は付けない（2026-12-06）
     signal: AbortSignal.timeout(timeoutMs ?? config.timeoutMs),
     redirect: "manual",
   });

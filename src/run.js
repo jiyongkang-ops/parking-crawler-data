@@ -98,6 +98,17 @@ import { snapshotList, guardShrunkList } from "./list-guard.js";
 import { holdOf, holdReason } from "./hold.js";
 import { progressFile, readProgress, writeProgress, clearProgress } from "./list-progress.js";
 
+// 止めている社の追加分（リポジトリの直下の paused.json。{ "事業者のコード": "止めている訳" }）。config.js の paused と同じ扱い
+// （下の「止めている事業者」）。2026-12-06 名乗り（User-Agent）をやめたときに、それまで断られていた社をここで止めた。
+// ファイルが無ければ何も足さない。あるのに読めないときは巡回を始めない（読めないまま断られた社へ送らないため）
+const PAUSED_FILE = (() => {
+  const f = path.resolve(process.env.PAUSED_FILE || "paused.json");
+  if (!fs.existsSync(f)) return {};
+  const j = JSON.parse(fs.readFileSync(f, "utf8"));
+  if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error(`${f} の形が違う（{ "事業者のコード": "訳" } にする）`);
+  return Object.fromEntries(Object.entries(j).filter(([k, v]) => !k.startsWith("_") && typeof v === "string" && v.trim()));
+})();
+
 const STATE = {
   reparkSitemapCache: "data/repark-sitemap.xml",
   reparkCrawlState: "data/repark-crawl-state.json",
@@ -543,10 +554,13 @@ async function main() {
     // 先方に断られている社。一覧も詳細も取らない（robots.txt も取りに行かない）。health には ok=false の「停止中」を
     // 残す。消すと Advisor に「直った」と届き、studio-index.mjs の「長く取れていない」の判定も外れるため。
     // 名前は今までの health と同じ（表の label。スペース二十四・小田急パーキング）にして、Advisor の通知の鍵を変えない
-    if (t.paused) {
+    // paused.json（リポジトリの直下）の社も同じく止める。名乗り（User-Agent）をやめた 2026-12-06 に断られていた社（タイムズ・名鉄協商）。
+    // 名乗りを変えたあとに取れるようになっても、断りが解けたのか名乗りを変えてすり抜けたのか見分けられないので、許可が出るまで止める
+    const pausedWhy = t.paused ?? PAUSED_FILE[t.operator] ?? null;
+    if (pausedWhy) {
       const label = ROLLING_SITES.find((x) => x.op === t.operator)?.label ?? t.label ?? t.operator;
-      console.log(`[停止中] ${label}: ${t.paused}`);
-      hp(t.operator, label, false, 0, `停止中: ${t.paused}`, { kind: "paused" });
+      console.log(`[停止中] ${label}: ${pausedWhy}`);
+      hp(t.operator, label, false, 0, `停止中: ${pausedWhy}`, { kind: "paused" });
       continue;
     }
 

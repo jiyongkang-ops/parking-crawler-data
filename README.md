@@ -41,6 +41,10 @@
   途中で殺されても、そこまでの観測と巡回状態は `if: always()` のコミットで残る。
 - 料金は**原文のまま保存**（正規化しない）。変更履歴は**追記型**で全件保持。
 - 節度ある収集5原則: 公開ページのみ / 低頻度 / 直列・待機つき / robots尊重 / 目的限定。
+- **名乗り（User-Agent）は送らない**（2026-12-06〜。`src/polite-fetch.js`）。Node の既定のまま送り、ブラウザのふりはしない。
+  robots.txt は「*」に加えて、前に名乗っていた PitPortResearchBot あての決まりと、Node の既定（node）あての決まりにも従う（`ROBOTS_TOKEN`）。
+  名乗りをやめる前に断られていた社（タイムズ・名鉄協商）は `paused.json`（リポジトリの直下）で止めている。取れるようになっても、
+  断りが解けたのか名乗りを変えてすり抜けたのか見分けられないので、先方の許可が出るまで送らない。`paused.json` が読めないときは巡回を始めない。
 
 ## データの使い方（エンジニア向け）
 
@@ -164,7 +168,7 @@ Cloud Scheduler（poc-aimo / asia-northeast1 の `crawl-parking-vacancy-hourly`�
 - **東京から取る社（crawl-tokyo.yml）**: コインパーク・パークジャパン・Park1st. は、GitHub のサーバー（米国）からつなぐと入口（robots.txt）で
   返事が無く時間切れになる（2026-11-27 23:07・11-28 2:07 の回。東京の Google Cloud からはつながる＝日本の外からのアクセスを止めている地域の制限）。
   本人「東京からとって」（2026-11-28）で、at PARKING（分析リポジトリの月極）と同じく、走らせる場所だけを Google Cloud の東京（Cloud Build・asia-northeast1）にした。
-  - 名乗り・robots.txt・間隔・1回の件数・断られたら止める、はふだんの巡回と同じ（`src/run.js` と `config.js` をそのまま東京で動かす）。東京からも断られたら取りに行くのをやめる（回り込まない）。
+  - 名乗らない（User-Agent を送らない）・robots.txt・間隔・1回の件数・断られたら止める、はふだんの巡回と同じ（`src/run.js` と `config.js` をそのまま東京で動かす）。東京からも断られたら取りに行くのをやめる（回り込まない）。
   - 流れ: `crawl-tokyo.yml` → `scripts/tokyo-prepare.sh`（巡回の中身と対象の社の状態だけをまとめる）→ `gcloud builds submit`（`cloudbuild-tokyo.yaml`）→
     東京で `scripts/tokyo-crawl.sh` → 結果（`data/prices-tokyo.jsonl`・`data/health/crawl-tokyo.json`・社の状態）を GCS（`gs://poc-aimo-crawler-tokyo`、14日で消える）から持ち帰ってコミット。
   - Google Cloud への認証は Workload Identity（長期の鍵は置かない）。poc-aimo の `github` プールの `parking-crawler-data` プロバイダは、このリポジトリの main の
