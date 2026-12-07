@@ -51,9 +51,10 @@ case "${1:-}" in
         | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).spec.template.spec.containers[0].env.find(x=>x.name==="PRIORITY_KEY");if(!e||!e.value)process.exit(3);process.stdout.write(e.value)})' \
         | gcloud secrets create crawler-priority-key "${G[@]}" --replication-policy automatic --data-file -
     fi
-    for s in crawler-deploy-key crawler-priority-key; do
-      gcloud secrets add-iam-policy-binding "$s" "${G[@]}" --member "serviceAccount:$SA" --role roles/secretmanager.secretAccessor >/dev/null
-    done
+    # 鍵を読めるのは crawler- で始まる2つの秘密だけ（秘密ごとの権限は付けられない人でも、プロジェクトの条件付きの権限で絞る）
+    NUM=$(gcloud projects describe "$PROJECT" --format 'value(projectNumber)')
+    gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$SA" --role roles/secretmanager.secretAccessor \
+      --condition "expression=resource.name.startsWith(\"projects/$NUM/secrets/crawler-\"),title=crawler-secrets-only,description=巡回の Cloud Run ジョブが読む鍵だけ" >/dev/null
     echo "最初の1回の準備ができました（サービスアカウント・入れ物の置き場・鍵2つ）"
     ;;
   image)
