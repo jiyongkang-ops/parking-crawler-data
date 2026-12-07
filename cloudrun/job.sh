@@ -18,6 +18,7 @@ jst_day_hour() {
     console.log(Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5) + 1, d.getUTCHours())'
 }
 
+export npm_config_update_notifier=false
 if [ -z "${SKIP_NPM:-}" ]; then
   npm ci --no-audit --no-fund --loglevel=error || { echo "npm ci に失敗しました（巡回していません）"; exit 1; }
 fi
@@ -52,7 +53,8 @@ commit_push() {
   if [ -n "${NO_PUSH:-}" ]; then echo "送りません（書き込みの鍵が無い回）"; return 0; fi
   local i
   for i in 1 2 3 4 5 6; do
-    if ! git pull -q --no-rebase --no-edit origin main; then
+    # 試しの回（main 以外に送る）は main を取り込まない（取り出したブランチと main の履歴は浅い取り出しではつながらない）
+    if [ "${PUSH_BRANCH:-main}" = main ] && ! git pull -q --no-rebase --no-edit origin main; then
       git diff --name-only --diff-filter=U | xargs -r git checkout --ours --
       git add --sparse -A
       git commit -q --no-edit

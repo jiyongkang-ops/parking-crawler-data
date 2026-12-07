@@ -18,7 +18,7 @@ const meta = async (p) => {
   if (!r.ok) throw new Error(`メタデータ ${p}: HTTP ${r.status}`);
   return r.text();
 };
-const token = async () => JSON.parse(await meta("instance/service-account/token")).access_token;
+const token = async () => JSON.parse(await meta("instance/service-accounts/default/token")).access_token;
 const where = async () => {
   const project = process.env.GOOGLE_CLOUD_PROJECT || (await meta("project/project-id"));
   const region = process.env.CLOUD_RUN_REGION || (await meta("instance/region")).split("/").pop();
