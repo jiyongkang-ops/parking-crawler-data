@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T00:59:32.142Z",
+ "at": "2026-12-07T04:59:34.726Z",
  "workflow": "crawl-parking-prices",
  "only": "npc,repark",
  "targets": [
@@ -7,19 +7,19 @@
    "op": "npc",
    "label": "NPC全国 1/1",
    "ok": true,
-   "n": 1764,
+   "n": 1765,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-07T00:59:32.142Z"
+   "lastOkAt": "2026-12-07T04:59:34.726Z"
   },
   {
    "op": "repark",
    "label": "三井のリパーク",
    "ok": true,
    "n": 746,
-   "reason": "sitemap の更新が止まっている（いちばん新しい lastmod が 2025-06-18・537日前）。地図の一覧（sitemap に無い1495件）で補っている",
+   "reason": "sitemap の更新が止まっている（いちばん新しい lastmod が 2025-06-18・537日前）。地図の一覧（sitemap に無い1514件）で補っている",
    "tried": 750,
    "noName": 0,
    "statusCounts": {
@@ -29,11 +29,11 @@
    "list": {
     "sitemap": 15715,
     "sitemapNewest": "2025-06-18",
-    "map": 16170,
-    "mapOnly": 1495,
-    "mapCompleteAt": "2026-11-30T03:09:23.651Z"
+    "map": 16191,
+    "mapOnly": 1514,
+    "mapCompleteAt": "2026-12-07T03:09:31.787Z"
    },
-   "lastOkAt": "2026-12-07T00:59:32.142Z"
+   "lastOkAt": "2026-12-07T04:59:34.726Z"
   }
  ]
 }
