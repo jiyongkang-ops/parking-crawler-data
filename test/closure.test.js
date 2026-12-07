@@ -334,13 +334,14 @@ test("通しの巡回: ROLLING_END_BY_MIN があると、次の時のその分�
   assert.match(r2.log, /予算200分で/);
 });
 
-test("ワークフロー: 毎時の回だけが予算を縮め、NPC の物件ごとの記録をコミットする。crawl-npc.yml は1回目を取らない", () => {
-  const hourly = fs.readFileSync(path.join(ROOT, ".github/workflows/crawl.yml"), "utf8");
-  const npc = fs.readFileSync(path.join(ROOT, ".github/workflows/crawl-npc.yml"), "utf8");
-  assert.match(hourly, /ROLLING_END_BY_MIN: "2"/);
-  assert.match(hourly, /git add data\/npc-crawl-state\.json data\/npc-ids\.txt/);
+test("巡回の手順（cloudrun/job.sh）: 毎時の回だけが予算を縮め、NPC の物件ごとの記録をコミットする。crawl-npc は1回目を取らない", () => {
+  const jobSh = fs.readFileSync(path.join(ROOT, "cloudrun/job.sh"), "utf8");
+  const block = (job) => { const m = jobSh.match(new RegExp(`^  ${job}\\)\\n([\\s\\S]*?)^    ;;`, "m")); assert.ok(m, job); return m[1]; };
+  const hourly = block("crawl-parking-prices"), npc = block("crawl-npc");
+  assert.match(hourly, /ROLLING_END_BY_MIN="2"/);
+  assert.match(hourly, /data\/npc-crawl-state\.json data\/npc-ids\.txt/);
   assert.doesNotMatch(hourly, /VACANCY_ONLY/);   // 料金を書く回＝物件ごとの記録を書く回
-  assert.match(npc, /VACANCY_ONLY: "1"/);
-  assert.match(npc, /NPC_SKIP_FIRST: "1"/);
+  assert.match(npc, /VACANCY_ONLY="1"/);
+  assert.match(npc, /NPC_SKIP_FIRST="1"/);
   assert.doesNotMatch(npc, /ROLLING_END_BY_MIN/);
 });

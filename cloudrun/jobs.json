@@ -1,0 +1,17 @@
+{
+  "_説明": "Cloud Run ジョブの一覧と起動の時刻（2026-12-07〜。cloudrun/setup.sh が読む）。schedule は JST の cron（Cloud Scheduler・Asia/Tokyo）。時と回数は GitHub Actions のとき（crawl.yml の dispatch ジョブの時刻表）のまま。schedule が null のものは別の回が起動する（タイムズは毎時の回が時間割どおりに起動）。taskTimeoutMin は Cloud Run の回の時間切れで、cloudrun/job.sh の巡回の分（crawl の1つ目の数）＋取り出し・コミット・送りの分より長くする。待ちの最長 waitMaxMin は、次の回が来る前にあきらめる長さ",
+  "jobs": {
+    "crawl-parking-prices": { "schedule": "7 * * * *", "taskTimeoutMin": 80, "waitMaxMin": 20, "secrets": ["DEPLOY_KEY", "PRIORITY_KEY"], "runsJobs": ["crawl-times"] },
+    "crawl-times": { "schedule": null, "startedBy": "crawl-parking-prices", "taskTimeoutMin": 130, "waitMaxMin": 30 },
+    "crawl-npc": { "schedule": "7 4,10,16,22 * * *", "taskTimeoutMin": 345, "waitMaxMin": 60 },
+    "crawl-others": { "schedule": "7 10,16,22 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-navipark": { "schedule": "7 11,17,23 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-extra": { "schedule": "7 11,23 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-ecolo": { "schedule": "7 1,13,19 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-extra2": { "schedule": "7 2,14 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-extra3": { "schedule": "7 5,17 * * *", "taskTimeoutMin": 365, "waitMaxMin": 60 },
+    "crawl-tokyo": { "schedule": "7 0,12 * * *", "taskTimeoutMin": 195, "waitMaxMin": 60 },
+    "crawl-carshares": { "schedule": "7 3 * * *", "taskTimeoutMin": 245, "waitMaxMin": 60 },
+    "publish": { "schedule": "7 6 * * *", "taskTimeoutMin": 45, "waitMaxMin": 10, "memory": "4Gi" }
+  }
+}
