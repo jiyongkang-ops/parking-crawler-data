@@ -68,7 +68,9 @@ test("手順: 巡回する社・出力のファイルはもとのワークフロ
   assert.equal(only("crawl-tokyo"), "coinpark,parkjapan,park1st");
   assert.match(block("crawl-extra2"), /\bjqparks\b/);
   const paused = JSON.parse(fs.readFileSync(path.join(ROOT, "paused.json"), "utf8"));
-  for (const op of ["times", "mkp", "jqparks"]) assert.ok(paused[op], `${op} は止めている`);
+  assert.ok(paused.jqparks, "jqparks は止めている");
+  // タイムズ・名鉄協商は 2026-12-07 本人「許可は取れた」で再開（止めていない）
+  for (const op of ["times", "mkp"]) assert.ok(!paused[op], `${op} は再開している`);
   assert.match(block("crawl-carshares"), /crawl 220 src\/carshares\.js/);
   assert.match(block("publish"), /crawl 15 src\/dashboard\.js/);
 });
