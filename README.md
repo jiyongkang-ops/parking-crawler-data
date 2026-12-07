@@ -130,49 +130,47 @@ Python なら `pandas.read_json("data/prices-ecolo.jsonl", lines=True)`。
 ## 構成（開発者向け）
 
 - `src/` — 事業者別クローラ（`node src/run.js`）。`config.js` に節度設定を集約
-- `.github/workflows/crawl-*.yml` — 定期実行（public リポジトリのため Actions 無料）。起動のしかたは下の「定期実行の起動」
+- `cloudrun/` — 定期実行（Google Cloud の Cloud Run ジョブ・東京。2026-12-07 に GitHub Actions から移した）。起動のしかたは下の「定期実行の起動」
 - 分析・レポート生成は別リポジトリ（private）で行い、本リポジトリのデータを参照する
 
 ## 定期実行の起動
 
-GitHub の cron は混むと数時間遅れて始まり、正時（:00）の枠は落ちることもあるので、**cron は使っていない**
-（2026-10-04〜10-17 の14日で、エコロ・ナビパーク・名鉄協商ほかは予定42回のうち32〜33回、NPC の満空は56回のうち44回しか走らず、
-走った回も中央値で約4〜5時間遅れていた）。
-Cloud Scheduler（poc-aimo / asia-northeast1 の `crawl-parking-vacancy-hourly`、毎時07分JST）が `crawl.yml` を起動し、
-`crawl.yml` の `dispatch` ジョブが、ほかの巡回を JST の決まった時刻に `workflow_dispatch` で起動する（2026-10-18〜。タイムズは 2026-09-27〜）。
-1日の回数はもとの cron のままで、先方への負荷は変えていない。
+**2026-12-07 から、巡回は Google Cloud（poc-aimo）の Cloud Run ジョブ（東京・asia-northeast1）で動く**（本人「クローリングを GCP から」「Cloud Run で進めて」）。
+それまでは GitHub Actions（米国のサーバー）で、Cloud Scheduler の `crawl-parking-vacancy-hourly` が `crawl.yml` を毎時起動し、そこから各ワークフローを起動していた
+（GitHub の cron は数時間遅れ・抜けがあったため 2026-10-18 から）。
+巡回の中身（`src/run.js`・`config.js`）・名乗らない・robots.txt・間隔・1回の件数・止めている社（`paused.json`）・起動の時と回数は変えていない。
+変わったのは走らせる場所と起動のしかただけ。
 
-| ワークフロー | 起動のしかた | JST の時（07分ごろ） | 1日の回数 | もとの cron（UTC） |
-|---|---|---|---|---|
-| `crawl.yml`（NPC・リパーク） | Cloud Scheduler | 毎時 | 24 | 2026-09-15 にやめた |
-| `crawl-times.yml` | crawl.yml から | 昼9〜14時・夕方15〜20時・夜〜朝21〜翌8時から1回ずつ（日ごとにずらす） | 3 | 2026-09-27 にやめた |
-| `crawl-others.yml`（名鉄協商・ザ・パーク） | crawl.yml から | 10・16・22時 | 3 | `0 1,7,13` |
-| `crawl-npc.yml`（NPC の満空を27分おきに11回） | crawl.yml から | 4・10・16・22時 | 4 | `13 1,7,13,19` |
-| `crawl-navipark.yml` | crawl.yml から | 11・17・23時 | 3 | `0 2,8,14` |
-| `crawl-extra.yml`（キョウテク・ル・パルク・GSパーク・ショウワパーク） | crawl.yml から | 11・23時 | 2 | `30 2,14` |
-| `crawl-ecolo.yml` | crawl.yml から | 1・13・19時 | 3 | `0 4,10,16` |
-| `crawl-extra2.yml`（スペース二十四・JQパークス・パークネット・三菱地所パークス・SANパーク） | crawl.yml から | 2・14時 | 2 | `30 5,17` |
-| `crawl-extra3.yml`（タマパーク他） | crawl.yml から | 5・17時 | 2 | `30 8,20` |
-| `crawl-tokyo.yml`（コインパーク・パークジャパン・Park1st. を Google Cloud の東京で取る） | crawl.yml から | 0・12時 | 2 | ―（2026-11-28 新設。米国のサーバーからつながらないため。下の「東京から取る社」） |
-| `crawl-carshares.yml` | crawl.yml から | 3時（1巡が終わって7日たつまでは何もせず終わる） | 1 | `0 18` |
-| `publish.yml`（dashboard.html・統一CSV） | crawl.yml から | 6時（studio-data の7:30より前） | 1 | `40 21` |
-| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | 人が `data/ypark-inbox/` にファイルを置いたとき（push） | ― | 月1回 | ―（2026-11-09 から。クラウドから取れないため、手順は data/ypark-inbox/README.md） |
+- **流れ**: Cloud Scheduler（`<ジョブ>-cloudrun`・JST）→ Cloud Run ジョブ（`cloudrun/entry.sh`）→ 同じジョブの前の回が動いていれば待つ →
+  このリポジトリの main を取り出す（古い日の満空・dashboard.html・統一 CSV は取り出さない）→ `cloudrun/job.sh <ジョブ>`（もとのワークフローの手順）→
+  コミットして main に送る（書き込みはデプロイキー。秘密の鍵は Secret Manager の `crawler-deploy-key` にだけある）。
+- 巡回のコードは毎回 main から取り出すので、**main に入れた直しは次の回から効く**（GitHub のときと同じ）。入れ物（`cloudrun/Dockerfile`・`entry.sh`・`gcp.mjs`）を直したときだけ
+  `bash cloudrun/setup.sh image` と `bash cloudrun/setup.sh jobs` で作り直す。
+- 時刻表は `cloudrun/jobs.json`。`test/cloudrun.test.js` が GitHub のときの時刻・回数と同じかを確かめる。
 
-- **cron のままのワークフローは無い。** 新しく足すときも、cron と crawl.yml の両方からは起動しない（同じ回が2回走り、先方への負荷が増える）。
-  時刻表は `crawl.yml` の `dispatch` ジョブの `FIXED` にあり、`test/dispatch-schedule.test.js` がこの表・回数・重なりを確かめる。
-- 起動に失敗しても毎時の巡回（NPC・リパーク）は止まらない（別のジョブにしてある）。失敗は `::warning::` になり、
-  起動されなかった回（Cloud Scheduler の抜け・gh の失敗）は、2時間あとまでの毎時の回で1回だけ取り戻す。
-  同じ時に2回起動されても（手での実行など）、2回目は何も起動しない。
-- 同じワークフローの回と回の間（6時間以上）は、どのジョブの時間切れ（最長350分）より長い。前の回が残っていても、
-  concurrency（`cancel-in-progress: false`）で終わるのを待ってから走る（同時には走らない）。
-- **東京から取る社（crawl-tokyo.yml）**: コインパーク・パークジャパン・Park1st. は、GitHub のサーバー（米国）からつなぐと入口（robots.txt）で
-  返事が無く時間切れになる（2026-11-27 23:07・11-28 2:07 の回。東京の Google Cloud からはつながる＝日本の外からのアクセスを止めている地域の制限）。
-  本人「東京からとって」（2026-11-28）で、at PARKING（分析リポジトリの月極）と同じく、走らせる場所だけを Google Cloud の東京（Cloud Build・asia-northeast1）にした。
-  - 名乗らない（User-Agent を送らない）・robots.txt・間隔・1回の件数・断られたら止める、はふだんの巡回と同じ（`src/run.js` と `config.js` をそのまま東京で動かす）。東京からも断られたら取りに行くのをやめる（回り込まない）。
-  - 流れ: `crawl-tokyo.yml` → `scripts/tokyo-prepare.sh`（巡回の中身と対象の社の状態だけをまとめる）→ `gcloud builds submit`（`cloudbuild-tokyo.yaml`）→
-    東京で `scripts/tokyo-crawl.sh` → 結果（`data/prices-tokyo.jsonl`・`data/health/crawl-tokyo.json`・社の状態）を GCS（`gs://poc-aimo-crawler-tokyo`、14日で消える）から持ち帰ってコミット。
-  - Google Cloud への認証は Workload Identity（長期の鍵は置かない）。poc-aimo の `github` プールの `parking-crawler-data` プロバイダは、このリポジトリの main の
-    `crawl-tokyo.yml` からだけ通る。動かす人は `crawler-data-ci`（Cloud Build を始める・バケットに書く）、Cloud Build の中は `crawler-tokyo-build`（バケットに書く・ログを書く）。
-- どのワークフローにも `workflow_dispatch` の入力は無い。手で1回だけ動かすときは Actions の画面か `gh workflow run crawl-ecolo.yml` など。
-- Cloud Scheduler が止まると、すべての巡回が止まる（2026-10-17 までは crawl.yml とタイムズだけだった）。
-  各ワークフローの health（`data/health/*.json`）の `at` が更新されなくなる。
+| ジョブ（health の名前） | 起動 | JST の時（07分） | 1日の回数 |
+|---|---|---|---|
+| `crawl-parking-prices`（NPC・リパーク） | Cloud Scheduler | 毎時 | 24 |
+| `crawl-times`（止めている） | 毎時の回が時間割どおりに起動 | 昼9〜14時・夕方15〜20時・夜〜朝21〜翌8時から1回ずつ（日ごとにずらす） | 3 |
+| `crawl-others`（名鉄協商〈止めている〉・ザ・パーク） | Cloud Scheduler | 10・16・22時 | 3 |
+| `crawl-npc`（NPC の満空を27分おきに11回） | Cloud Scheduler | 4・10・16・22時 | 4 |
+| `crawl-navipark` | Cloud Scheduler | 11・17・23時 | 3 |
+| `crawl-extra`（キョウテク・ル・パルク・GSパーク・ショウワパーク・TOBU PARK） | Cloud Scheduler | 11・23時 | 2 |
+| `crawl-ecolo` | Cloud Scheduler | 1・13・19時 | 3 |
+| `crawl-extra2`（スペース二十四〈止めている〉・JQパークス〈止めている〉・パークネットほか） | Cloud Scheduler | 2・14時 | 2 |
+| `crawl-extra3`（タマパーク・小田急〈止めている〉ほか） | Cloud Scheduler | 5・17時 | 2 |
+| `crawl-tokyo`（コインパーク・パークジャパン・Park1st.） | Cloud Scheduler | 0・12時 | 2 |
+| `crawl-carshares` | Cloud Scheduler | 3時（1巡が終わって7日たつまでは何もせず終わる） | 1 |
+| `publish`（dashboard.html・統一CSV） | Cloud Scheduler | 6時（studio-data の7:30より前） | 1 |
+| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | GitHub Actions（人が `data/ypark-inbox/` に置いたとき） | ― | 月1回 |
+
+- **止めている社**（`paused.json`・`config.js` の paused）は、場所が変わっても止めたまま。タイムズ・名鉄協商・スペース二十四・小田急に加え、
+  JQパークス（2026-12-07 の回から 403）も移すときに止めた。東京から取れても、断りが解けたのか場所を変えてすり抜けたのか見分けられないため、先方の許可が出るまで止める。
+  東京からも断られた社は、ふだんどおり取りに行くのをやめる（回り込まない）。
+- コインパーク・パークジャパン・Park1st. は日本の外からのアクセスを止めている（地域の制限）ので、2026-11-28 から東京の Cloud Build で取っていた（本人「東京からとって」）。
+  いまは全部が東京なので、ほかと同じ1つのジョブ（`crawl-tokyo`）になった。
+- 同じジョブの回は重ならない（前の回が動いていれば終わるまで待つ。待ちの最長を過ぎたらその回はやめる）。10分以内に同じジョブが2回起動されたら、2回目はやめる。
+- 手で1回だけ動かす: `gcloud run jobs execute crawl-ecolo --region asia-northeast1 --project poc-aimo`。状態は `bash cloudrun/setup.sh status`。
+- 一覧の守りを一時的に外す（もと GitHub の変数 `LIST_SHRINK_OK`）: `gcloud run jobs update <ジョブ> --update-env-vars LIST_SHRINK_OK=<社>`（回ったら `--remove-env-vars LIST_SHRINK_OK`）。
+- 戻すとき: `bash cloudrun/setup.sh rollback`（新しい起動を止め、`crawl-parking-vacancy-hourly` を動かす）＋ 移したコミットを `git revert`（ワークフローが戻る）。
+- Cloud Scheduler か Cloud Run が止まると、すべての巡回が止まる。各ジョブの health（`data/health/*.json`）の `at` が更新されなくなり、レポートスタジオの朝の知らせに出る。

@@ -169,8 +169,9 @@ test("登録: 設定（1回250件）・巡回のワークフロー・メンテ�
   const { config } = await import("../config.js");
   assert.ok(config.targets.some((t) => t.operator === "sanpark" && t.mode === "nationwide"));
   assert.equal(config.sanparkRollingPerRun, 250);
-  const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/crawl-extra2.yml"), "utf8");
-  assert.match(wf, /CRAWL_ONLY: "[^"]*\bsanpark\b[^"]*"/);
+  const jobSh = fs.readFileSync(path.join(ROOT, "cloudrun/job.sh"), "utf8");
+  const wf = jobSh.slice(jobSh.indexOf("\n  crawl-extra2)"), jobSh.indexOf("\n  crawl-extra3)"));   // 巡回 crawl-extra2 の手順（Cloud Run。2026-12-07〜）
+  assert.match(wf, /CRAWL_ONLY="[^"]*\bsanpark\b[^"]*"/);
   const { entryOf } = await import("../src/maintenance.js");
   assert.equal(entryOf("sanpark"), "https://sanpark.jp/");
 });

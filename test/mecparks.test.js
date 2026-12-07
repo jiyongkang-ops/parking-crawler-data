@@ -229,8 +229,9 @@ test("通しの巡回（CRAWL_ONLY=mecparks）: 全国の一覧を取り、記�
 test("登録: 設定・巡回のワークフロー・メンテナンスの入口に載っている", async () => {
   const { config } = await import("../config.js");
   assert.ok(config.targets.some((t) => t.operator === "mecparks" && t.mode === "nationwide"));
-  const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/crawl-extra2.yml"), "utf8");
-  assert.match(wf, /CRAWL_ONLY: "[^"]*\bmecparks\b[^"]*"/);
+  const jobSh = fs.readFileSync(path.join(ROOT, "cloudrun/job.sh"), "utf8");
+  const wf = jobSh.slice(jobSh.indexOf("\n  crawl-extra2)"), jobSh.indexOf("\n  crawl-extra3)"));   // 巡回 crawl-extra2 の手順（Cloud Run。2026-12-07〜）
+  assert.match(wf, /CRAWL_ONLY="[^"]*\bmecparks\b[^"]*"/);
   const { entryOf } = await import("../src/maintenance.js");
   assert.equal(entryOf("mecparks"), "https://parkingnavi.jp/search_result.php?type=1&area=1");
   // 料金の文の並べ替えは parseFeeBlock に渡す前だけ（ほかの社の読み方は変えていない）
