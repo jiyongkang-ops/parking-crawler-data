@@ -7,7 +7,8 @@
 #   1. 同じジョブの前の回が動いていれば、終わるまで待つ（gcp.mjs wait-turn）
 #   2. main を取り出す。大きい古い満空（data/vacancy-<日付>.jsonl）は取り出さない（下の SPARSE）。
 #      Cloud Run の書き込める場所はメモリなので、全部（約1GB・毎日9MBずつ増える）を出すとメモリが要る
-#   3. 送り（push）だけを書き込みの鍵（デプロイキー。Secret Manager の DEPLOY_KEY）で行う。取り出しは鍵なし（公開リポジトリ）
+#   3. 送り（push）は書き込みの鍵（デプロイキー。Secret Manager の DEPLOY_KEY）で行う。公開リポジトリの取り出しは鍵なし。
+#      非公開リポジトリ（分析の parking-price-crawler。2026-12-07〜）は REPO_URL を git@… にして、取り出しにも同じ鍵を使う
 #   4. cloudrun/job.sh <ジョブ名> を動かす（巡回・コミット・送り）
 #
 # 環境変数（cloudrun/setup.sh がジョブに付ける）:
@@ -15,6 +16,8 @@
 #   DEPLOY_KEY  … 送りに使う鍵（Secret Manager）。無ければ送らない（試しの回）
 #   PUSH_BRANCH … 送り先のブランチ（既定 main。試しの回は別のブランチにする）
 #   SOURCE_BRANCH … 取り出すブランチ（既定 main。まだ main に入れていない手順を試すとき）
+#   REPO_URL・PUSH_URL … 取り出し元・送り先（既定はこのリポジトリ）
+#   SPARSE_PATTERNS … 取り出すファイルの決まり（空白で区切る。無ければ下の、このリポジトリ向けの決まり）
 #   WAIT_MAX_MIN・DEDUPE_MIN … gcp.mjs の待ち方
 set -uo pipefail
 JOB=${CRAWL_JOB:?CRAWL_JOB がありません}
@@ -33,8 +36,19 @@ echo "== ${JOB}（${TODAY} ${NOW_JST} JST・回 ${CLOUD_RUN_EXECUTION:-手元}�
 node "$APP/gcp.mjs" wait-turn
 case $? in 0) ;; 10) exit 0 ;; *) echo "前の回を確かめる手順が失敗しました"; exit 1 ;; esac
 
-# 取り出し（3回まで）。--depth 1 は GitHub Actions の取り出しと同じ。blob:none＋sparse で、要るファイルの中身だけを取る
+# 鍵（取り出しの前に置く。非公開のリポジトリは取り出しにも要る）
 rm -rf "$W"; mkdir -p "$(dirname "$W")"
+if [ -n "${DEPLOY_KEY:-}" ]; then
+  KEY=$(dirname "$W")/deploy_key
+  ( umask 077; printf '%s\n' "$DEPLOY_KEY" > "$KEY" )
+  export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o UserKnownHostsFile=$APP/github-known-hosts -o StrictHostKeyChecking=yes"
+else
+  echo "::warning:: 書き込みの鍵（DEPLOY_KEY）が無いので、この回は送りません"
+  export NO_PUSH=1
+fi
+unset DEPLOY_KEY
+
+# 取り出し（3回まで）。--depth 1 は GitHub Actions の取り出しと同じ。blob:none＋sparse で、要るファイルの中身だけを取る
 for i in 1 2 3; do
   if git clone -q --depth 1 --filter=blob:none --sparse --branch "${SOURCE_BRANCH:-main}" "$REPO_URL" "$W"; then break; fi
   rm -rf "$W"; [ "$i" = 3 ] && { echo "リポジトリを取り出せませんでした（巡回していません）"; exit 1; }
@@ -46,24 +60,22 @@ cd "$W" || exit 1
 # 巡回が書くのはその日の分だけ（src/run.js の vacancyFile）。古い日の満空は読まない（読むのは publish の prices*.jsonl だけ）。
 # dashboard.html・parking-latest.csv（合わせて約45MB）は publish だけが書くので、ほかの回では出さない。
 # 出していないファイルは git の skip-worktree になり、コミット・取り込み（pull）で消えたり変わったりしない。
-SPARSE=('/*' '!/data/vacancy-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].jsonl' '!/data/vacancy-20[0-9][0-9]-[0-9][0-9].jsonl')
-for d in "$YESTERDAY" "$TODAY" "$TOMORROW"; do SPARSE+=("/data/vacancy-$d.jsonl"); done
-if [ "$JOB" != "publish" ]; then SPARSE+=('!/dashboard.html' '!/data/parking-latest.csv'); fi
+if [ -n "${SPARSE_PATTERNS:-}" ]; then
+  read -r -a SPARSE <<< "$SPARSE_PATTERNS"   # read は「/*」などを広げない（SPARSE=($SPARSE_PATTERNS) だと /bin /etc …に広がる）
+else
+  SPARSE=('/*' '!/data/vacancy-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].jsonl' '!/data/vacancy-20[0-9][0-9]-[0-9][0-9].jsonl')
+  for d in "$YESTERDAY" "$TODAY" "$TOMORROW"; do SPARSE+=("/data/vacancy-$d.jsonl"); done
+  if [ "$JOB" != "publish" ]; then SPARSE+=('!/dashboard.html' '!/data/parking-latest.csv'); fi
+fi
 git sparse-checkout set --no-cone "${SPARSE[@]}" || { echo "取り出すファイルを決められませんでした（巡回していません）"; exit 1; }
 echo "取り出し: $(git log -1 --format='%h %cd' --date=iso) ・ $(du -sh . | cut -f1)"
 
 git config user.name "parking-crawler (Cloud Run)"
 git config user.email "crawler@cloud-run.invalid"
-if [ -n "${DEPLOY_KEY:-}" ]; then
-  KEY=$(dirname "$W")/deploy_key
-  ( umask 077; printf '%s\n' "$DEPLOY_KEY" > "$KEY" )
-  git config core.sshCommand "ssh -i $KEY -o IdentitiesOnly=yes -o UserKnownHostsFile=$APP/github-known-hosts -o StrictHostKeyChecking=yes"
+if [ -n "${GIT_SSH_COMMAND:-}" ]; then
+  git config core.sshCommand "$GIT_SSH_COMMAND"
   git remote set-url --push origin "$PUSH_URL"
-else
-  echo "::warning:: 書き込みの鍵（DEPLOY_KEY）が無いので、この回は送りません"
-  export NO_PUSH=1
 fi
-unset DEPLOY_KEY
 
 export GCP_HELPER="$APP/gcp.mjs"
 exec bash cloudrun/job.sh "$JOB"

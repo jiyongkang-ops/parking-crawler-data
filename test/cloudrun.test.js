@@ -235,3 +235,38 @@ test("知らないジョブ名では何もしない", () => {
   assert.equal(r.status, 2);
   assert.match(r.stdout, /知らないジョブです/);
 });
+
+test("ほかのリポジトリ（分析の非公開リポジトリ）: 鍵は取り出しの前に置き、取り出すファイルは SPARSE_PATTERNS のとおり（* は広げない）", () => {
+  const work = tmp("cr-other-");
+  const put = (f, body, mode) => { fs.mkdirSync(path.dirname(path.join(work, f)), { recursive: true }); fs.writeFileSync(path.join(work, f), body, mode ? { mode } : undefined); };
+  // 手順は取り出したリポジトリの cloudrun/job.sh（ここでは、見えるファイルと鍵の様子を書き出すだけ）
+  put("cloudrun/job.sh", '#!/usr/bin/env bash\necho "JOB=$1"\nfind . -path ./.git -prune -o -type f -print | sort\necho "SSH=${GIT_SSH_COMMAND:-none}"\necho "CORE=$(git config core.sshCommand || echo none)"\n', 0o755);
+  put("data/geocode-cache.json", "{}\n");
+  put("data/vacancy-2026-10-01.jsonl", "{}\n");                 // 公開リポジトリの決まりなら外れるが、ここでは取り出す
+  put("reports-auto/a.html", "<p>big</p>\n");                   // 外す
+  put("reports-base/b.html", "<p>big</p>\n");                   // 外す
+  put("dashboard.html", "<p>big</p>\n");                        // 外す
+  const g = (...a) => { const r = sh("git", a, { cwd: work }); assert.equal(r.status, 0, r.stderr); };
+  g("init", "-q", "-b", "main"); g("add", "-A"); g("-c", "user.name=t", "-c", "user.email=t@x.invalid", "commit", "-qm", "init");
+  const bare = tmp("cr-other-bare-");
+  assert.equal(sh("git", ["clone", "-q", "--bare", work, bare]).status, 0);
+  sh("git", ["-C", bare, "config", "uploadpack.allowFilter", "true"]);
+  // 「/*」がシェルに広げられる（/bin /etc …になる）と job.sh が取り出されず失敗する。今いるフォルダにも当たりそうな名前を置く
+  const cwd = tmp("cr-other-cwd-"); fs.writeFileSync(path.join(cwd, "reports-x"), "");
+  const dir = tmp("cr-other-run-");
+  const p = sh("bash", [path.join(ROOT, "cloudrun/entry.sh")], { cwd, timeout: 60_000, env: {
+    ...process.env, CRAWL_JOB: "analysis-x", REPO_URL: `file://${bare}`, PUSH_URL: `file://${bare}`, WORK_DIR: dir,
+    DEPLOY_KEY: "dummy-key", SPARSE_PATTERNS: "/* !/reports-*/ !/dashboard.html", CLOUD_RUN_JOB: "", CLOUD_RUN_EXECUTION: "",
+  } });
+  const log = `${p.stdout}\n${p.stderr}`;
+  assert.equal(p.status, 0, log);
+  assert.match(log, /^JOB=analysis-x$/m);
+  const files = log.split("\n").filter((l) => l.startsWith("./")).sort();
+  assert.deepEqual(files, ["./cloudrun/job.sh", "./data/geocode-cache.json", "./data/vacancy-2026-10-01.jsonl"]);
+  // 鍵は取り出しの前に置かれ（ssh の取り出し元でも使える）、送りにも同じ鍵を使う。中身は本人だけが読める
+  const key = path.join(dir, "deploy_key");
+  assert.equal(fs.readFileSync(key, "utf8"), "dummy-key\n");
+  assert.equal(fs.statSync(key).mode & 0o777, 0o600);
+  assert.match(log, new RegExp(`^SSH=ssh -i ${key} -o IdentitiesOnly=yes .*StrictHostKeyChecking=yes$`, "m"));
+  assert.match(log, new RegExp(`^CORE=ssh -i ${key} `, "m"));
+});
