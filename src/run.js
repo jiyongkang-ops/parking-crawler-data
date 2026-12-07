@@ -1383,6 +1383,8 @@ async function main() {
 // 以前の `npm run crawl` では bash だけが止まり、node は残って共有の満空ファイルに追記し続けたため、
 // コミットの手順の git pull が「Your local changes … would be overwritten」で失敗し、その回の観測が何も残らなかった（2026-10-18 点検）。
 // 観測は取るたびに追記済みなので、巡回状態と health を書いてすぐ終わる（取得の途中でも待たない）
+// 2026-12-07〜 Cloud Run ジョブでは、cloudrun/job.sh の `timeout -s INT` が巡回の分で SIGINT を送る（30秒で終わらなければ止める）。
+// ワークフロー名（crawl.yml・crawl-npc.yml など）は、いまは同じ名前の Cloud Run ジョブ（cloudrun/jobs.json）
 let stopping = false;
 for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143]]) {
   process.on(sig, () => {
