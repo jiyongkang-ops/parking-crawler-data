@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T18:47:41.624Z",
+ "at": "2026-12-07T06:47:03.684Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -18,10 +18,10 @@
    "n": 0,
    "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は HTTP 403）",
    "kind": "blocked",
-   "tried": 8,
+   "tried": 16,
    "noName": 0,
    "statusCounts": {
-    "403": 8
+    "403": 16
    },
    "lastOkAt": "2026-12-05T19:12:28.609Z"
   },
@@ -35,7 +35,7 @@
    "statusCounts": {
     "200": 108
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "mecparks",
@@ -61,21 +61,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 244,
+   "n": 241,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 6,
+   "skipped": 9,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "trustpark",
@@ -88,7 +88,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "fruitpark",
@@ -101,7 +101,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "izumipark",
@@ -114,7 +114,7 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "yourspark",
@@ -127,7 +127,7 @@
    "statusCounts": {
     "200": 140
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   },
   {
    "op": "keiseipark",
@@ -140,7 +140,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-06T18:47:41.624Z"
+   "lastOkAt": "2026-12-07T06:47:03.684Z"
   }
  ]
 }
