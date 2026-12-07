@@ -14,6 +14,7 @@
 #   CRAWL_JOB   … ジョブ名（cloudrun/jobs.json のキー。health のファイル名もこれ）
 #   DEPLOY_KEY  … 送りに使う鍵（Secret Manager）。無ければ送らない（試しの回）
 #   PUSH_BRANCH … 送り先のブランチ（既定 main。試しの回は別のブランチにする）
+#   SOURCE_BRANCH … 取り出すブランチ（既定 main。まだ main に入れていない手順を試すとき）
 #   WAIT_MAX_MIN・DEDUPE_MIN … gcp.mjs の待ち方
 set -uo pipefail
 JOB=${CRAWL_JOB:?CRAWL_JOB がありません}
@@ -35,7 +36,7 @@ case $? in 0) ;; 10) exit 0 ;; *) echo "前の回を確かめる手順が失敗�
 # 取り出し（3回まで）。--depth 1 は GitHub Actions の取り出しと同じ。blob:none＋sparse で、要るファイルの中身だけを取る
 rm -rf "$W"; mkdir -p "$(dirname "$W")"
 for i in 1 2 3; do
-  if git clone -q --depth 1 --filter=blob:none --sparse --branch main "$REPO_URL" "$W"; then break; fi
+  if git clone -q --depth 1 --filter=blob:none --sparse --branch "${SOURCE_BRANCH:-main}" "$REPO_URL" "$W"; then break; fi
   rm -rf "$W"; [ "$i" = 3 ] && { echo "リポジトリを取り出せませんでした（巡回していません）"; exit 1; }
   sleep $((i * 15))
 done
