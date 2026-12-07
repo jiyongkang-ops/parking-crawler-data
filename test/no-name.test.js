@@ -3,7 +3,7 @@
 //   ・送るときに User-Agent を付けない（Node の既定のまま。ブラウザのふりもしない）
 //   ・robots.txt は、前に名乗っていた PitPortResearchBot あての決まりにも従う（名乗りをやめて前の名前あての禁止をすり抜けない）
 //   ・それまで断られていた社（タイムズ・名鉄協商）は paused.json で止める（取れるようになっても、断りが解けたのか
-//     名乗りを変えてすり抜けたのか見分けられないため、許可が出るまで送らない）
+//     名乗りを変えてすり抜けたのか見分けられないため、許可が出るまで送らない）。2026-12-07 本人「許可は取れた」で2社とも再開
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -97,7 +97,10 @@ test("paused.json が読めない（JSON でない）ときは巡回を始めず
   assert.deepEqual(calls, []);
 });
 
-test("リポジトリの paused.json は、名乗りをやめる前に断られていたタイムズ・名鉄協商を止めている", () => {
+test("リポジトリの paused.json: タイムズ・名鉄協商は許可が取れたので再開・JQパークスは止めたまま", () => {
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, "paused.json"), "utf8"));
-  for (const op of ["times", "mkp"]) assert.ok(typeof j[op] === "string" && j[op].trim(), `${op} が止まっていない`);
+  // 2026-12-06 に止めたタイムズ・名鉄協商は、2026-12-07 本人「許可は取れた」で外した（再開の訳を _説明 に残す）
+  for (const op of ["times", "mkp"]) assert.equal(j[op], undefined, `${op} は再開している`);
+  assert.match(j._説明, /2026-12-07 本人「許可は取れた」/);
+  assert.ok(typeof j.jqparks === "string" && j.jqparks.trim(), "jqparks が止まっていない");
 });
