@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T06:44:00.238Z",
+ "at": "2026-12-08T18:45:26.503Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -24,13 +24,13 @@
    "op": "parknet",
    "label": "パークネット",
    "ok": true,
-   "n": 384,
+   "n": 385,
    "reason": null,
-   "pages": 108,
+   "pages": 109,
    "statusCounts": {
-    "200": 108
+    "200": 109
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "mecparks",
@@ -56,21 +56,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 239,
+   "n": 241,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 11,
+   "skipped": 9,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "trustpark",
@@ -83,7 +83,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "fruitpark",
@@ -96,7 +96,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "izumipark",
@@ -109,7 +109,7 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "yourspark",
@@ -122,7 +122,7 @@
    "statusCounts": {
     "200": 140
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   },
   {
    "op": "keiseipark",
@@ -135,7 +135,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-08T06:44:00.238Z"
+   "lastOkAt": "2026-12-08T18:45:26.503Z"
   }
  ]
 }
