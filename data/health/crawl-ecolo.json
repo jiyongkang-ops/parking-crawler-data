@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T10:52:39.615Z",
+ "at": "2026-12-09T16:52:36.891Z",
  "workflow": "crawl-ecolo",
  "only": "ecolo",
  "targets": [
@@ -7,15 +7,15 @@
    "op": "ecolo",
    "label": "エコロパーク",
    "ok": true,
-   "n": 672,
+   "n": 669,
    "reason": null,
    "tried": 675,
    "noName": 0,
    "statusCounts": {
-    "200": 672,
-    "301": 3
+    "200": 669,
+    "301": 6
    },
-   "lastOkAt": "2026-12-09T10:52:39.615Z"
+   "lastOkAt": "2026-12-09T16:52:36.891Z"
   }
  ]
 }
