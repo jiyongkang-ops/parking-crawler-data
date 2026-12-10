@@ -310,9 +310,10 @@ test("通しの巡回の health: 一覧の問題は stale-list（0件の一覧�
 });
 
 test("通しの巡回の health: 止めている社は paused、1件だけ取る社（エムデン・ザ・パーク）も種類と状態コードを付ける", () => {
-  const s = runCrawl({ env: { CRAWL_ONLY: "space24,odakyu" } });
+  // スペース二十四は 2026-12-10 に再開した（paused を外した）ので、止めている社は小田急で確かめる
+  const s = runCrawl({ env: { CRAWL_ONLY: "odakyu" } });
   assert.deepEqual(s.calls, []);
-  assert.deepEqual(s.health.map((t) => [t.op, t.ok, t.kind]), [["space24", false, "paused"], ["odakyu", false, "paused"]]);
+  assert.deepEqual(s.health.map((t) => [t.op, t.ok, t.kind]), [["odakyu", false, "paused"]]);
   const tp = runCrawl({ env: { CRAWL_ONLY: "thepark", THEPARK_MODE: "pages" }, routes: { "*": { status: 503 } } });
   // 5xx は待って2回まで取り直す（2026-11-27）ので、1ページ目に3回送る
   assert.deepEqual([tp.health[0].ok, tp.health[0].kind, tp.health[0].statusCounts], [false, "network", { 503: 3 }]);
