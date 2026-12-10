@@ -50,8 +50,10 @@ test("失敗した事業者だけ入口を1回ずつ見て、メンテナンス�
   assert.equal(rows[4].kind, "parse");                      // メンテナンスでなければそのまま
   assert.equal(rows[5].kind, "network");                    // 届かない（503）は入口を見に行かない
   assert.deepEqual(asked, [`${ORIGINS.mkp}/`, `${ORIGINS.parknet}/parknet/search/`]); // パークネットは検索のページを見る
+  // 断られたことのある社は、2026-12-10 に巡回へ戻したあとも入口を見に行かない（robots.txt が 403 のときのトップの直接の1回も）
   assert.equal(ORIGINS.space24, undefined);
   assert.equal(ORIGINS.odakyu, undefined);
+  assert.equal(ORIGINS.ypark, undefined);
 });
 
 test("パークネットの入口は robots.txt で許されている検索のページ（トップは Disallow: / で、告知も無い）", async () => {

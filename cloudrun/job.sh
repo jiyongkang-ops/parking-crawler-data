@@ -129,9 +129,10 @@ case "$JOB" in
     commit_push "chore: update navipark prices ($(stamp))" data/
     ;;
   crawl-extra)
-    export CRAWL_ONLY="kyotech,leparc,gspark,showapark,tobupark" OUT_FILE="data/prices-extra.jsonl"
+    # ユアー・パーキングは 2026-12-10 本人「クラウドランにして」で戻した（11/09〜12/10 は外していた。robots.txt で断られたら、その回は打ち切る）
+    export CRAWL_ONLY="kyotech,leparc,gspark,showapark,tobupark,ypark" OUT_FILE="data/prices-extra.jsonl"
     crawl 340 src/run.js
-    commit_push "chore: update extra (kyotech/leparc/gspark/showapark) prices ($(stamp))" data/
+    commit_push "chore: update extra (kyotech/leparc/gspark/showapark/tobupark/ypark) prices ($(stamp))" data/
     ;;
   crawl-ecolo)
     export CRAWL_ONLY="ecolo" OUT_FILE="data/prices-ecolo.jsonl"
