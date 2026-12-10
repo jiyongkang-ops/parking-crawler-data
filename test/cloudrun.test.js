@@ -67,6 +67,9 @@ test("手順: 巡回する社・出力のファイルはもとのワークフロ
   assert.equal(only("crawl-others"), "mkp,thepark");
   assert.equal(only("crawl-tokyo"), "coinpark,parkjapan,park1st");
   assert.match(block("crawl-extra2"), /\bjqparks\b/);
+  // ユアー・パーキング（crawl-extra）・小田急（crawl-extra3）は 2026-12-10 本人「クラウドランにして」で Cloud Run の巡回に入れた
+  assert.match(only("crawl-extra"), /(^|,)ypark(,|$)/);
+  assert.match(only("crawl-extra3"), /(^|,)odakyu(,|$)/);
   const paused = JSON.parse(fs.readFileSync(path.join(ROOT, "paused.json"), "utf8"));
   // タイムズ・名鉄協商は 2026-12-07 本人「許可は取れた」、JQパークスは 2026-12-10 本人「3件ともクラウドランで問題ないことを
   // 確認取れた」で再開（止めていない）

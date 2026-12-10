@@ -63,6 +63,9 @@ export const config = {
     //   ショウワパーク（ショウワ電技研）… 19都道府県・一覧737件（駐輪場・月極を含む。トップの表示は586か所）。首都圏と大阪が中心
     //   ユアー・パーキング … 公式の地図（waxds.com 上）の JSON。632件（東京が約8割）。読むのは地図の画面が自分で読む GET の2つだけ
     { operator: "showapark", mode: "nationwide", label: "ショウワパーク" },
+    //   ユアー・パーキングは 2026-11-09 に自動の巡回から外していた（クラウドからのアクセスが断られていた。人が置いた一覧の取り込みだけ）。
+    //   2026-12-10 本人「クラウドランにして」で、Cloud Run（東京）の crawl-extra の巡回に戻した。robots.txt が 401・403 なら、
+    //   その回は一覧も物件も取らずに打ち切る（ほかの回線からは取りに行かない）
     { operator: "ypark", mode: "nationwide", label: "ユアー・パーキング" },
     // ※別ワークフロー(crawl-extra2.yml)で実行する2026-08追加分。
     // paused … 止めている事業者。一覧も詳細も robots.txt も取らず、health に「停止中」だけを残す（run.js）。
@@ -72,6 +75,8 @@ export const config = {
     //   studio-index.mjs の「長く取れていない事業者」の判定も外れて、失敗した日が「最後に確かめた日」に戻るため。
     //   取り直しを試す手段（UA の偽装・別の経路など）は作らない。先方の許可が出たら paused を消す
     //   2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」（先方に確かめた）でスペース二十四の paused を外し、Cloud Run で再開した
+    //   同じ日に本人「小田急パーキング、ユアー・パーキング、カーパーキングはクラウドランにして」で小田急の paused も外した。
+    //   いま paused で止めている社は無い（仕組みは残す。また断りを受けて止めるときに使う）
     { operator: "space24", mode: "nationwide", label: "スペース二十四全国" },
     { operator: "jqparks", mode: "nationwide", label: "JQパークス（九州）" },
     { operator: "parknet", mode: "nationwide", label: "パークネット全国" },
@@ -89,7 +94,10 @@ export const config = {
     { operator: "systempark", mode: "nationwide", label: "システムパーク（仙台）" },
     { operator: "comnet", mode: "nationwide", label: "コムパーク" },
     { operator: "keio", mode: "nationwide", label: "京王コインパーク" },
-    { operator: "odakyu", mode: "nationwide", label: "小田急パーキング", paused: "2026-10 先方が403で拒否。許可が出るまでアクセスしない" },
+    // 小田急パーキング: 2026-10 から GitHub のサーバー（米国）には一覧が 403 だったので paused で止めていた。
+    //   2026-12-10 本人「クラウドランにして」で paused を外し、Cloud Run（東京）の crawl-extra3 で再開した。
+    //   東京からも断られたら（robots.txt・一覧が 401・403）、その回は物件を取りに行かない
+    { operator: "odakyu", mode: "nationwide", label: "小田急パーキング" },
     // ※2026-11 追加分（crawl-extra2.yml に相乗り）。どちらも Parkopedia が補っていたレポートの物件を公式の料金に替えるため。
     // 三菱地所パークス（PARKS PARK・PEN・ミウラ） — Parking NAVI の一覧に料金が直載。都道府県と東京都の市区で
     //   約100リクエスト/回（約7分）、毎回全件を取る（一覧型）。平面（ptype=3）と施設（ビル駐車場・ptype=1）を記録する（施設も相場に入れる。2026-11-02 本人指示）

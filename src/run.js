@@ -252,8 +252,11 @@ const ROLLING_SITES = [
   // 2026-11-02 追加（crawl-extra.yml）。ユアー・パーキングは料金を JSON（setparkinfo）で読むので、parse には JSON の文字列が届く
   { op: "showapark", label: "ショウワパーク", enumerate: getAllShowaparkIds, detailUrl: showaparkUrl, parse: parseShowaparkDetail,
     idsCache: "data/showapark-ids.txt", stateFile: "data/showapark-crawl-state.json", defaultPerRun: 300 },
-  // ユアー・パーキングは 2026-11-09 にこの表から外した。waxds.com はクラウドからのアクセスを止めていて、ほかの回線から自動で取りに
-  // 行くのは回り込みになるため、どの環境からも自動では取りに行かない（人が保存した一覧を取り込むだけ。下の「ユアー・パーキング」）
+  // ユアー・パーキングは 2026-11-09 にこの表から外していた（waxds.com がクラウドからのアクセスを止めていた）。
+  // 2026-12-10 本人「クラウドランにして」で戻した（Cloud Run の crawl-extra）。robots.txt が 401・403 ならその回は打ち切り、
+  // ほかの回線からは取りに行かない（回り込まない）。人が置いた一覧の取り込み（下の「ユアー・パーキング」）も残す
+  { op: "ypark", label: "ユアー・パーキング", enumerate: getAllYparkIds, detailUrl: yparkUrl, parse: parseYparkDetail,
+    idsCache: "data/ypark-ids.txt", stateFile: "data/ypark-crawl-state.json", defaultPerRun: 320 },
   { op: "odakyu", label: "小田急パーキング", enumerate: getAllOdakyuIds, detailUrl: odakyuUrl, parse: parseOdakyuDetail,
     idsCache: "data/odakyu-ids.txt", stateFile: "data/odakyu-crawl-state.json", defaultPerRun: 100 },
   // SANパーク（2026-11-02）。物件ページが月極だけ・1日単位の料金だけ・近日オープンのときは、parse が { skip } を返す（記録しない）
@@ -533,11 +536,10 @@ async function main() {
 
   for (const t of targets) {
     // ---- ユアー・パーキング（人が保存した地図の一覧から取り込む。2026-11-09 本人「3 を土台に、1 を足して」）----
-    // waxds.com はクラウドからのアクセスを止めているので、自動では取りに行かない（crawl-extra.yml から外した）。
-    // import-ypark.yml が、data/ypark-inbox/ に置かれたファイルを YPARK_LIST_FILE で渡す。料金の無い記録（名前・住所・台数・座標）になる
-    // 置かれたファイルが無いときは何もしない（自動では取りに行かない）
-    if (t.operator === "ypark" && !process.env.YPARK_LIST_FILE) { console.log("[skip] ユアー・パーキング: 自動では取りに行かない（人が置いた一覧を import-ypark.yml で取り込む）"); continue; }
-    if (t.operator === "ypark") {
+    // import-ypark.yml が、data/ypark-inbox/ に置かれたファイルを YPARK_LIST_FILE で渡す。料金の無い記録（名前・住所・台数・座標）になる。
+    // 2026-12-10 から、置かれたファイルが無いとき（ふだんの Cloud Run の crawl-extra）は、ほかの社と同じ巡回（下の ROLLING_SITES）で取る
+    // （本人「クラウドランにして」。11/09〜12/10 は自動では取りに行かなかった）
+    if (t.operator === "ypark" && process.env.YPARK_LIST_FILE) {
       const f = process.env.YPARK_LIST_FILE;
       let text = null;
       try { text = fs.readFileSync(f, "utf8"); } catch (e) { hp("ypark", "ユアー・パーキング", false, 0, `置かれたファイルが読めない: ${e.message}`, { kind: "parse" }); continue; }

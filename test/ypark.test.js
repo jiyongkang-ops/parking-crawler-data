@@ -195,7 +195,7 @@ test("保存した地図の一覧から、料金の無い記録を作る（2026-
   assert.equal(yparkListRecords("{}"), null);
 });
 
-test("取り込みはネットにつながない。置いたファイルが無ければ何もしない（2026-11-09。自動で取りに行かない）", async () => {
+test("取り込みはネットにつながない（2026-11-09）。置いたファイルが無いときは、ふだんの巡回になる（2026-12-10〜。最初は robots.txt）", async () => {
   const { spawnSync } = await import("node:child_process");
   const { pathToFileURL } = await import("node:url");
   const ROOT0 = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -230,7 +230,11 @@ globalThis.fetch = async function stub(url) { fs.appendFileSync(${JSON.stringify
   const h = ok.health.find((x) => x.op === "ypark");
   assert.deepEqual([h.ok, h.n, h.via], [true, ok.rows.length, "list-import"]);
   assert.equal(Object.keys(ok.state).length, ok.rows.length);   // 一覧に載っていた日（分析側が「最後に確かめた日」に使う）
+  // 置いたファイルが無いとき: 2026-11-09〜12-10 は何もしなかったが、本人「クラウドランにして」（12/10）で、ほかの社と同じ巡回で取る。
+  // 最初に送るのは robots.txt だけで、届かなければ（このテストでは通信をすべて失敗させる）一覧も物件も取らず、何も書かない。
+  // 巡回で物件を取る・robots.txt で断られたら止まることの確かめは test/showapark.test.js
   const none = run(false);
-  assert.deepEqual(none.calls, [], "ファイルが無いのに取りに行った");
+  assert.deepEqual(none.calls, ["https://www.waxds.com/robots.txt"]);
   assert.deepEqual(none.rows, []);
+  assert.equal(none.health.find((x) => x.op === "ypark")?.ok, false);
 });

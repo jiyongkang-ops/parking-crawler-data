@@ -43,8 +43,9 @@
 - 節度ある収集5原則: 公開ページのみ / 低頻度 / 直列・待機つき / robots尊重 / 目的限定。
 - **名乗り（User-Agent）は送らない**（2026-12-06〜。`src/polite-fetch.js`）。Node の既定のまま送り、ブラウザのふりはしない。
   robots.txt は「*」に加えて、前に名乗っていた PitPortResearchBot あての決まりと、Node の既定（node）あての決まりにも従う（`ROBOTS_TOKEN`）。
-  名乗りをやめる前に断られていた社（タイムズ・名鉄協商）は `paused.json`（リポジトリの直下）で止めている。取れるようになっても、
+  名乗りをやめる前に断られていた社（タイムズ・名鉄協商）は `paused.json`（リポジトリの直下）で止めていた。取れるようになっても、
   断りが解けたのか名乗りを変えてすり抜けたのか見分けられないので、先方の許可が出るまで送らない。`paused.json` が読めないときは巡回を始めない。
+  2026-12-07・12-10 に本人の判断ですべて外し、いま `paused.json`・`config.js` の paused で止めている社は無い（仕組みは残す）。
 
 ## データの使い方（エンジニア向け）
 
@@ -151,22 +152,25 @@ Python なら `pandas.read_json("data/prices-ecolo.jsonl", lines=True)`。
 | ジョブ（health の名前） | 起動 | JST の時（07分） | 1日の回数 |
 |---|---|---|---|
 | `crawl-parking-prices`（NPC・リパーク） | Cloud Scheduler | 毎時 | 24 |
-| `crawl-times`（止めている） | 毎時の回が時間割どおりに起動 | 昼9〜14時・夕方15〜20時・夜〜朝21〜翌8時から1回ずつ（日ごとにずらす） | 3 |
-| `crawl-others`（名鉄協商〈止めている〉・ザ・パーク） | Cloud Scheduler | 10・16・22時 | 3 |
+| `crawl-times` | 毎時の回が時間割どおりに起動 | 昼9〜14時・夕方15〜20時・夜〜朝21〜翌8時から1回ずつ（日ごとにずらす） | 3 |
+| `crawl-others`（名鉄協商・ザ・パーク） | Cloud Scheduler | 10・16・22時 | 3 |
 | `crawl-npc`（NPC の満空を27分おきに11回） | Cloud Scheduler | 4・10・16・22時 | 4 |
 | `crawl-navipark` | Cloud Scheduler | 11・17・23時 | 3 |
-| `crawl-extra`（キョウテク・ル・パルク・GSパーク・ショウワパーク・TOBU PARK） | Cloud Scheduler | 11・23時 | 2 |
+| `crawl-extra`（キョウテク・ル・パルク・GSパーク・ショウワパーク・TOBU PARK・ユアー・パーキング） | Cloud Scheduler | 11・23時 | 2 |
 | `crawl-ecolo` | Cloud Scheduler | 1・13・19時 | 3 |
-| `crawl-extra2`（スペース二十四〈止めている〉・JQパークス〈止めている〉・パークネットほか） | Cloud Scheduler | 2・14時 | 2 |
-| `crawl-extra3`（タマパーク・小田急〈止めている〉ほか） | Cloud Scheduler | 5・17時 | 2 |
+| `crawl-extra2`（スペース二十四・JQパークス・パークネットほか） | Cloud Scheduler | 2・14時 | 2 |
+| `crawl-extra3`（タマパーク・近鉄不動産〈保留〉・小田急ほか） | Cloud Scheduler | 5・17時 | 2 |
 | `crawl-tokyo`（コインパーク・パークジャパン・Park1st.） | Cloud Scheduler | 0・12時 | 2 |
 | `crawl-carshares` | Cloud Scheduler | 3時（1巡が終わって7日たつまでは何もせず終わる） | 1 |
 | `publish`（dashboard.html・統一CSV） | Cloud Scheduler | 6時（studio-data の7:30より前） | 1 |
-| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | GitHub Actions（人が `data/ypark-inbox/` に置いたとき） | ― | 月1回 |
+| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | GitHub Actions（人が `data/ypark-inbox/` に置いたとき。2026-12-10 からは、ふだんは `crawl-extra` が取る） | ― | 置いたとき |
 
 - **止めている社**（`paused.json`・`config.js` の paused）は、場所が変わっても止めたまま。タイムズ・名鉄協商・スペース二十四・小田急に加え、
   JQパークス（2026-12-07 の回から 403）も移すときに止めた。東京から取れても、断りが解けたのか場所を変えてすり抜けたのか見分けられないため、先方の許可が出るまで止める。
   東京からも断られた社は、ふだんどおり取りに行くのをやめる（回り込まない）。
+  - 2026-12-07 タイムズ・名鉄協商（本人「許可は取れた」）、12-10 JQパークス・スペース二十四（本人「3件ともクラウドランで問題ないことを確認取れた」）、
+    同じ日に小田急（本人「クラウドランにして」）を外した。ユアー・パーキングも同じ日に `crawl-extra` の巡回へ戻した（11/09〜12/10 は自動では取っていなかった）。
+    どの社も、東京から robots.txt や一覧が 401・403 なら、その回は物件のページを取りに行かない。
 - コインパーク・パークジャパン・Park1st. は日本の外からのアクセスを止めている（地域の制限）ので、2026-11-28 から東京の Cloud Build で取っていた（本人「東京からとって」）。
   いまは全部が東京なので、ほかと同じ1つのジョブ（`crawl-tokyo`）になった。
 - 同じジョブの回は重ならない（前の回が動いていれば終わるまで待つ。待ちの最長を過ぎたらその回はやめる）。10分以内に同じジョブが2回起動されたら、2回目はやめる。
