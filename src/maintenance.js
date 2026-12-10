@@ -149,7 +149,8 @@ export const ORIGINS = {
   mecparks: "https://parkingnavi.jp", sanpark: "https://sanpark.jp",
   showapark: "https://www.shouwapark.co.jp",
   carmax: "http://www.carmax-parking.jp", maypark: "https://aaa-mtc.jp",
-  // 止めている社（space24・odakyu）は載せない。許可が出るまでトップにも行かない
+  // 断られたことのある社（スペース二十四・小田急・ユアー・パーキング）は載せない。2026-12-10 に巡回へ戻したあとも、断られた回に
+  // 入口を見に行くこと（robots.txt が 401・403 のときの fetchTopDirect も）はしない
 };
 
 /** 入口がトップページ（/）でない社。パークネットのトップは「サイトインデックス」だけの小さなページで、

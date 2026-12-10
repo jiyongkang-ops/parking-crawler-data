@@ -97,10 +97,11 @@ test("paused.json が読めない（JSON でない）ときは巡回を始めず
   assert.deepEqual(calls, []);
 });
 
-test("リポジトリの paused.json: タイムズ・名鉄協商は許可が取れたので再開・JQパークスは止めたまま", () => {
+test("リポジトリの paused.json: タイムズ・名鉄協商・JQパークスは許可が取れたので再開（訳は _説明 に残す）", () => {
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, "paused.json"), "utf8"));
-  // 2026-12-06 に止めたタイムズ・名鉄協商は、2026-12-07 本人「許可は取れた」で外した（再開の訳を _説明 に残す）
-  for (const op of ["times", "mkp"]) assert.equal(j[op], undefined, `${op} は再開している`);
+  // 2026-12-06 に止めたタイムズ・名鉄協商は 2026-12-07 本人「許可は取れた」、
+  // 2026-12-07 に止めた JQパークスは 2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」で外した
+  for (const op of ["times", "mkp", "jqparks"]) assert.equal(j[op], undefined, `${op} は再開している`);
   assert.match(j._説明, /2026-12-07 本人「許可は取れた」/);
-  assert.ok(typeof j.jqparks === "string" && j.jqparks.trim(), "jqparks が止まっていない");
+  assert.match(j._説明, /2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」/);
 });

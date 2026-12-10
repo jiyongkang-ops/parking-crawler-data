@@ -54,8 +54,10 @@ function stubFetch(routes, fallback = { status: 404 }) {
 
 /** run.js を別のプロセスで通しで動かす。fetch は routes で差し替える（どの URL を呼んだかを控える）。
  *  files … 作業ディレクトリに置くファイル（data/… の相対パス → 中身）。戻り値は { calls, health, log, dir }。
- *  script … 動かす本体（既定は run.js。carshares.js も同じ形で試す）。status … 終了コードの見込み */
-function runCrawl({ env = {}, routes = {}, files = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), "crawl-core-")), script = "src/run.js", status = 0 }) {
+ *  script … 動かす本体（既定は run.js。carshares.js も同じ形で試す）。status … 終了コードの見込み
+ *  pause … config.js の paused を試しに付ける社（{ 事業者のコード: 訳 }）。2026-12-10 に config で止めている社が無くなったので、
+ *          止める仕組みはこれで確かめる */
+function runCrawl({ env = {}, routes = {}, files = {}, pause = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), "crawl-core-")), script = "src/run.js", status = 0 }) {
   fs.mkdirSync(path.join(dir, "data"), { recursive: true });
   for (const [f, body] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
@@ -70,6 +72,8 @@ function runCrawl({ env = {}, routes = {}, files = {}, dir = fs.mkdtempSync(path
 import fs from "node:fs";
 import { config } from ${JSON.stringify(pathToFileURL(path.join(ROOT, "config.js")).href)};
 config.minDelayMs = 0; config.timesMinDelayMs = 0; config.mkpMinDelayMs = 0; config.theparkRetryWaitsMs = [0, 0]; config.trustparkMinDelayMs = 0; config.coinparkMinDelayMs = 0;
+const pause = ${JSON.stringify(pause)};
+for (const t of config.targets) if (Object.hasOwn(pause, t.operator)) t.paused = pause[t.operator];
 const routes = JSON.parse(fs.readFileSync(${JSON.stringify(routesFile)}, "utf8"));
 globalThis.fetch = async function stub(url, opts) {
   const u = String(url);
@@ -97,19 +101,39 @@ globalThis.fetch = async function stub(url, opts) {
   return { calls, health, log, dir };
 }
 
-// ---- 1. 断られている2社を止める ----
+// ---- 1. 断られている社を止める ----
 
-test("止めている社（スペース二十四・小田急）には一覧も詳細も robots.txt も取りに行かず、health は ok:false の「停止中」", () => {
-  const { calls, health } = runCrawl({ env: { CRAWL_ONLY: "space24,odakyu" },
+// スペース二十四・小田急は 2026-12-10 に paused を外した（スペース二十四は本人「3件ともクラウドランで問題ないことを確認取れた」、
+// 小田急は本人「小田急パーキング、ユアー・パーキング、カーパーキングはクラウドランにして」）。
+// いま config で止めている社は無いので、止める仕組みは runCrawl の pause で paused を付けて確かめる
+test("設定: スペース二十四・小田急は再開した（2026-12-10）", () => {
+  const ts = config.targets ?? config.targetList ?? Object.values(config).find((v) => Array.isArray(v) && v.some((x) => x?.operator));
+  const of = (op) => ts.find((x) => x.operator === op);
+  assert.equal(of("space24").paused, undefined);
+  assert.equal(of("odakyu").paused, undefined);
+});
+
+test("止めている社（config の paused。小田急に付けて試す）には一覧も詳細も robots.txt も取りに行かず、health は ok:false の「停止中」", () => {
+  const { calls, health } = runCrawl({ env: { CRAWL_ONLY: "odakyu" }, pause: { odakyu: "2026-10 先方が403で拒否。許可が出るまでアクセスしない" },
     // 前の一覧と状態がある（＝止めていなければ詳細を取りに行く）ときでも、1回も呼ばない
-    files: { "data/space24-ids.txt": "5398\n", "data/space24-ids.txt.fetched": new Date().toISOString(),
-      "data/odakyu-ids.txt": "1\n", "data/odakyu-ids.txt.fetched": new Date().toISOString() } });
+    files: { "data/odakyu-ids.txt": "1\n", "data/odakyu-ids.txt.fetched": new Date().toISOString() } });
   assert.deepEqual(calls, []);
   assert.deepEqual(health.map((t) => [t.op, t.label, t.ok, t.n]), [
-    ["space24", "スペース二十四", false, 0],
     ["odakyu", "小田急パーキング", false, 0],
   ]);
   for (const t of health) assert.match(t.reason, /^停止中: 2026-10 先方が403で拒否/);
+});
+
+test("再開した小田急: 東京からも断られたら（robots.txt か一覧が 403）物件のページは取りに行かず、health は blocked", () => {
+  const LIST = "https://service.odakyu-life.jp/parking/hourly_parking/";
+  // robots.txt が 403 … 一覧も送らない（robots.txt の1回だけ）
+  const r = runCrawl({ env: { CRAWL_ONLY: "odakyu" }, routes: { "*robots": { status: 403 } } });
+  assert.deepEqual(r.calls, ["https://service.odakyu-life.jp/robots.txt"]);
+  assert.deepEqual(r.health.map((t) => [t.op, t.ok, t.kind]), [["odakyu", false, "blocked"]]);
+  // 一覧が 403（2026-10 の GitHub と同じ）… 物件のページへは行かない
+  const l = runCrawl({ env: { CRAWL_ONLY: "odakyu" }, routes: { [LIST]: { status: 403 } } });
+  assert.deepEqual(l.calls, ["https://service.odakyu-life.jp/robots.txt", LIST]);
+  assert.deepEqual(l.health.map((t) => [t.op, t.ok, t.kind]), [["odakyu", false, "blocked"]]);
 });
 
 // 2026-11-02: ?start= はページ番号だった（全24ページ・471件）。40ページ目の 403 は、最後のページを超えたときのサイトのエラー画面。

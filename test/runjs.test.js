@@ -22,8 +22,9 @@ import { listHash } from "../src/repark-enumerate.js";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /** run.js を別のプロセスで通しで動かす（test/crawl-core.test.js と同じ作り）。fetch は routes で差し替え、呼んだ URL を控える。
- *  routes の値: { status, body, location } か { throw: "ECONNREFUSED" }。"*robots" は robots.txt の既定、"*" はほかの既定 */
-function runCrawl({ env = {}, routes = {}, files = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), "runjs-")), status = 0 }) {
+ *  routes の値: { status, body, location } か { throw: "ECONNREFUSED" }。"*robots" は robots.txt の既定、"*" はほかの既定
+ *  pause … config.js の paused を試しに付ける社（{ 事業者のコード: 訳 }。2026-12-10 に config で止めている社が無くなったため） */
+function runCrawl({ env = {}, routes = {}, files = {}, pause = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), "runjs-")), status = 0 }) {
   fs.mkdirSync(path.join(dir, "data"), { recursive: true });
   for (const [f, body] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
@@ -38,6 +39,8 @@ function runCrawl({ env = {}, routes = {}, files = {}, dir = fs.mkdtempSync(path
 import fs from "node:fs";
 import { config } from ${JSON.stringify(pathToFileURL(path.join(ROOT, "config.js")).href)};
 config.minDelayMs = 0; config.timesMinDelayMs = 0; config.mkpMinDelayMs = 0; config.theparkRetryWaitsMs = [0, 0]; config.trustparkMinDelayMs = 0; config.coinparkMinDelayMs = 0;
+const pause = ${JSON.stringify(pause)};
+for (const t of config.targets) if (Object.hasOwn(pause, t.operator)) t.paused = pause[t.operator];
 const routes = JSON.parse(fs.readFileSync(${JSON.stringify(routesFile)}, "utf8"));
 globalThis.fetch = async function stub(url, opts) {
   const u = String(url);
@@ -310,9 +313,10 @@ test("通しの巡回の health: 一覧の問題は stale-list（0件の一覧�
 });
 
 test("通しの巡回の health: 止めている社は paused、1件だけ取る社（エムデン・ザ・パーク）も種類と状態コードを付ける", () => {
-  const s = runCrawl({ env: { CRAWL_ONLY: "space24,odakyu" } });
+  // スペース二十四・小田急は 2026-12-10 に再開した（paused を外した）ので、止めている社は小田急に paused を付けて確かめる
+  const s = runCrawl({ env: { CRAWL_ONLY: "odakyu" }, pause: { odakyu: "テストで止める" } });
   assert.deepEqual(s.calls, []);
-  assert.deepEqual(s.health.map((t) => [t.op, t.ok, t.kind]), [["space24", false, "paused"], ["odakyu", false, "paused"]]);
+  assert.deepEqual(s.health.map((t) => [t.op, t.ok, t.kind]), [["odakyu", false, "paused"]]);
   const tp = runCrawl({ env: { CRAWL_ONLY: "thepark", THEPARK_MODE: "pages" }, routes: { "*": { status: 503 } } });
   // 5xx は待って2回まで取り直す（2026-11-27）ので、1ページ目に3回送る
   assert.deepEqual([tp.health[0].ok, tp.health[0].kind, tp.health[0].statusCounts], [false, "network", { 503: 3 }]);
