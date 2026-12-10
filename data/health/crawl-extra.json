@@ -1,7 +1,7 @@
 {
- "at": "2026-12-10T03:55:08.740Z",
+ "at": "2026-12-10T15:56:44.823Z",
  "workflow": "crawl-extra",
- "only": "kyotech,leparc,gspark,showapark,tobupark",
+ "only": "kyotech,leparc,gspark,showapark,tobupark,ypark",
  "targets": [
   {
    "op": "kyotech",
@@ -14,21 +14,21 @@
    "statusCounts": {
     "200": 675
    },
-   "lastOkAt": "2026-12-10T03:55:08.740Z"
+   "lastOkAt": "2026-12-10T15:56:44.823Z"
   },
   {
    "op": "leparc",
    "label": "ルパルク",
    "ok": true,
-   "n": 239,
+   "n": 240,
    "reason": null,
-   "tried": 240,
+   "tried": 241,
    "noName": 0,
    "statusCounts": {
-    "200": 239,
+    "200": 240,
     "503": 1
    },
-   "lastOkAt": "2026-12-10T03:55:08.740Z"
+   "lastOkAt": "2026-12-10T15:56:44.823Z"
   },
   {
    "op": "gspark",
@@ -46,21 +46,28 @@
     "failed": 0,
     "withCap": 896
    },
-   "lastOkAt": "2026-12-10T03:55:08.740Z"
+   "lastOkAt": "2026-12-10T15:56:44.823Z"
   },
   {
    "op": "showapark",
    "label": "ショウワパーク",
    "ok": true,
-   "n": 299,
+   "n": 300,
    "reason": null,
    "tried": 300,
    "noName": 0,
-   "skipped": 1,
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-10T03:55:08.740Z"
+   "lastOkAt": "2026-12-10T15:56:44.823Z"
+  },
+  {
+   "op": "ypark",
+   "label": "ユアー・パーキング",
+   "ok": false,
+   "n": 0,
+   "reason": "一覧: ユアー・パーキング一覧: robots.txt が HTTP 403（断られている）",
+   "kind": "blocked"
   },
   {
    "op": "tobupark",
@@ -73,7 +80,7 @@
    "statusCounts": {
     "200": 218
    },
-   "lastOkAt": "2026-12-10T03:55:08.740Z"
+   "lastOkAt": "2026-12-10T15:56:44.823Z"
   }
  ]
 }
