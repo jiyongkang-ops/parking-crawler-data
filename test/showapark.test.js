@@ -313,10 +313,21 @@ test("通しの巡回: 前は取れていた物件が一斉に「記録しない
   assert.equal(r.rows.length, 0);
 });
 
-test("通しの巡回: ユアー・パーキングは自動では取りに行かない（2026-11-09。人が置いた一覧を import-ypark.yml で取り込む）", () => {
-  // 以前はここで物件の JSON（setparkinfo）を巡回していたが、waxds.com はクラウドからのアクセスを止めていて一度も取れず、
-  // ほかの回線から自動で取るのは回り込みになるので、巡回の表から外した。取り込みの確かめは test/ypark.test.js
-  const r = runCrawl({ env: { CRAWL_ONLY: "ypark" }, files: { "data/ypark-ids.txt": "11337\n10880\n", "data/ypark-crawl-state.json": "{}" }, routes: {} });
-  assert.deepEqual(r.calls, []);
-  assert.deepEqual(r.rows, []);
+test("通しの巡回: ユアー・パーキングは巡回に戻した（2026-12-10）。robots.txt で断られたら物件のページは1件も取りに行かない", () => {
+  // 2026-11-09〜12-10 は自動では取りに行かなかった（waxds.com がクラウドからのアクセスを止めていて、GitHub からは一度も取れなかった。
+  // 人が置いた一覧を import-ypark.yml で取り込むだけ）。本人「クラウドランにして」で、Cloud Run（東京）の crawl-extra の巡回に戻した。
+  // 取り込み（YPARK_LIST_FILE）の確かめは test/ypark.test.js
+  const body = (id) => fs.readFileSync(path.join(ROOT, `test/fixtures/ypark/setparkinfo-${id}.json`), "utf8");
+  const files = { "data/ypark-ids.txt": "10266\n10370\n", "data/ypark-ids.txt.fetched": new Date().toISOString(), "data/ypark-crawl-state.json": "{}" };
+  const ok = runCrawl({ env: { CRAWL_ONLY: "ypark" }, files,
+    routes: { [yparkUrl(10266)]: { status: 200, body: body(10266) }, [yparkUrl(10370)]: { status: 200, body: body(10370) } } });
+  assert.deepEqual(ok.calls.filter((u) => !u.endsWith("/robots.txt")).sort(), [yparkUrl(10266), yparkUrl(10370)].sort());
+  assert.ok(ok.rows.length > 0 && ok.rows.every((r) => r.operator === "ypark"), ok.log);
+  assert.equal(ok.health.find((x) => x.op === "ypark").ok, true);
+  // robots.txt が 403（クラウドからのアクセスを断っている）… robots.txt の1回だけで、物件のページは送らない。health は blocked
+  const ng = runCrawl({ env: { CRAWL_ONLY: "ypark" }, files, routes: { "https://www.waxds.com/robots.txt": { status: 403 } } });
+  assert.deepEqual(ng.calls, ["https://www.waxds.com/robots.txt"]);
+  assert.deepEqual(ng.rows, []);
+  const h = ng.health.find((x) => x.op === "ypark");
+  assert.deepEqual([h.ok, h.kind], [false, "blocked"]);
 });
