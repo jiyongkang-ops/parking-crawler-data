@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T06:43:50.707Z",
+ "at": "2026-12-10T12:42:26.524Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -8,17 +8,21 @@
    "label": "スペース二十四",
    "ok": false,
    "n": 0,
-   "reason": "停止中: 2026-10 先方が403で拒否。許可が出るまでアクセスしない",
-   "kind": "paused"
+   "reason": "一覧: スペース24一覧の取得に失敗: robots.txt が HTTP 403（断られている）",
+   "kind": "blocked"
   },
   {
    "op": "jqparks",
    "label": "JQパークス",
-   "ok": false,
-   "n": 0,
-   "reason": "停止中: 2026-12-07 の回から HTTP 403 で断られている（12/06 に名乗りをやめたあとの回。それまでは毎回 400件取れていた）。同じ日に巡回の場所を GitHub（米国）から Google Cloud（東京）に移したので、東京から取れても、断りが解けたのか、場所を変えてすり抜けたのか見分けられない。先方の許可が出るまで止める",
-   "kind": "paused",
-   "lastOkAt": "2026-12-05T19:12:28.609Z"
+   "ok": true,
+   "n": 400,
+   "reason": null,
+   "tried": 402,
+   "noName": 2,
+   "statusCounts": {
+    "200": 402
+   },
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "parknet",
@@ -30,7 +34,7 @@
    "statusCounts": {
     "200": 109
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "mecparks",
@@ -50,27 +54,27 @@
     "200": 98
    },
    "caps": {
-    "tried": 0,
-    "got": 0,
+    "tried": 120,
+    "got": 120,
     "unreadable": 0,
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 240,
+   "n": 246,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 10,
+   "skipped": 4,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "trustpark",
@@ -83,7 +87,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "fruitpark",
@@ -96,7 +100,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "izumipark",
@@ -109,7 +113,7 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "yourspark",
@@ -122,7 +126,7 @@
    "statusCounts": {
     "200": 140
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   },
   {
    "op": "keiseipark",
@@ -135,7 +139,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-10T06:43:50.707Z"
+   "lastOkAt": "2026-12-10T12:42:26.524Z"
   }
  ]
 }
