@@ -99,14 +99,20 @@ globalThis.fetch = async function stub(url, opts) {
 
 // ---- 1. 断られている2社を止める ----
 
-test("止めている社（スペース二十四・小田急）には一覧も詳細も robots.txt も取りに行かず、health は ok:false の「停止中」", () => {
-  const { calls, health } = runCrawl({ env: { CRAWL_ONLY: "space24,odakyu" },
+// スペース二十四は 2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」で paused を外した。止める仕組みは小田急で確かめる
+test("設定: スペース二十四は再開した（2026-12-10）。小田急は止めたまま", () => {
+  const ts = config.targets ?? config.targetList ?? Object.values(config).find((v) => Array.isArray(v) && v.some((x) => x?.operator));
+  const of = (op) => ts.find((x) => x.operator === op);
+  assert.equal(of("space24").paused, undefined);
+  assert.ok(of("odakyu").paused);
+});
+
+test("止めている社（小田急）には一覧も詳細も robots.txt も取りに行かず、health は ok:false の「停止中」", () => {
+  const { calls, health } = runCrawl({ env: { CRAWL_ONLY: "odakyu" },
     // 前の一覧と状態がある（＝止めていなければ詳細を取りに行く）ときでも、1回も呼ばない
-    files: { "data/space24-ids.txt": "5398\n", "data/space24-ids.txt.fetched": new Date().toISOString(),
-      "data/odakyu-ids.txt": "1\n", "data/odakyu-ids.txt.fetched": new Date().toISOString() } });
+    files: { "data/odakyu-ids.txt": "1\n", "data/odakyu-ids.txt.fetched": new Date().toISOString() } });
   assert.deepEqual(calls, []);
   assert.deepEqual(health.map((t) => [t.op, t.label, t.ok, t.n]), [
-    ["space24", "スペース二十四", false, 0],
     ["odakyu", "小田急パーキング", false, 0],
   ]);
   for (const t of health) assert.match(t.reason, /^停止中: 2026-10 先方が403で拒否/);
