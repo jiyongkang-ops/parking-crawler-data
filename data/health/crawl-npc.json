@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T05:37:49.128Z",
+ "at": "2026-12-10T11:37:45.515Z",
  "workflow": "crawl-npc",
  "only": "npc",
  "targets": [
@@ -12,7 +12,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
@@ -23,7 +23,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
@@ -34,7 +34,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
@@ -45,7 +45,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
@@ -56,62 +56,62 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 7/11",
    "ok": true,
-   "n": 1765,
+   "n": 1766,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 8/11",
    "ok": true,
-   "n": 1765,
+   "n": 1766,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 9/11",
    "ok": true,
-   "n": 1765,
+   "n": 1766,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 10/11",
    "ok": true,
-   "n": 1765,
+   "n": 1766,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 11/11",
    "ok": true,
-   "n": 1765,
+   "n": 1766,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-10T05:37:49.128Z"
+   "lastOkAt": "2026-12-10T11:37:45.515Z"
   }
  ]
 }
