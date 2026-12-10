@@ -71,7 +71,8 @@ export const config = {
     //   ワークフローの CRAWL_ONLY からは外さない。外すと health から消えて Advisor に「また取れるようになった」と誤って届き、
     //   studio-index.mjs の「長く取れていない事業者」の判定も外れて、失敗した日が「最後に確かめた日」に戻るため。
     //   取り直しを試す手段（UA の偽装・別の経路など）は作らない。先方の許可が出たら paused を消す
-    { operator: "space24", mode: "nationwide", label: "スペース二十四全国", paused: "2026-10 先方が403で拒否。許可が出るまでアクセスしない" },
+    //   2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」（先方に確かめた）でスペース二十四の paused を外し、Cloud Run で再開した
+    { operator: "space24", mode: "nationwide", label: "スペース二十四全国" },
     { operator: "jqparks", mode: "nationwide", label: "JQパークス（九州）" },
     { operator: "parknet", mode: "nationwide", label: "パークネット全国" },
     { operator: "tamapark", mode: "nationwide", label: "タマパーク" },
@@ -79,6 +80,8 @@ export const config = {
     { operator: "mden", mode: "nationwide", label: "エムデン・テクノパーキング" },
     // 近鉄不動産: 2026-10-21 から parking.kintetsu-re.co.jp が「緊急メンテナンスのお知らせ」（10/27 に確かめた）。
     //   GitHub のサーバーには robots.txt が素の 403 で返る
+    //   2026-12-10 本人「3件ともクラウドランで問題ないことを確認取れた」（先方に確かめた）。ただし同じ日 17:47 の Cloud Run の回でも
+    //   robots.txt は 403 のまま（許可が先方の仕組みに入っていない見込み）。取れるようになれば、保留のまま様子見の1件から自動で再開する
     { operator: "kintetsu", mode: "nationwide", label: "近鉄不動産",
       hold: { until: "2026-12-24", reason: "2026-10-21 から相手先が緊急メンテナンス中（10/27 確認・11/2 も停止中）" } },
     { operator: "tokyulifia", mode: "nationwide", label: "東急ライフィア" },
