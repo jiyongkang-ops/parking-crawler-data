@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T12:57:50.983Z",
+ "at": "2026-12-11T13:48:00.581Z",
  "workflow": "crawl-parking-prices",
  "only": "npc,repark",
  "targets": [
@@ -12,18 +12,18 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-11T12:57:50.983Z"
+   "lastOkAt": "2026-12-11T13:48:00.581Z"
   },
   {
    "op": "repark",
    "label": "三井のリパーク",
    "ok": true,
-   "n": 750,
+   "n": 604,
    "reason": "sitemap の更新が止まっている（いちばん新しい lastmod が 2025-06-18・541日前）。地図の一覧（sitemap に無い1514件）で補っている",
-   "tried": 750,
+   "tried": 604,
    "noName": 0,
    "statusCounts": {
-    "200": 750
+    "200": 604
    },
    "list": {
     "sitemap": 15715,
@@ -32,7 +32,7 @@
     "mapOnly": 1514,
     "mapCompleteAt": "2026-12-07T03:09:31.787Z"
    },
-   "lastOkAt": "2026-12-11T12:57:50.983Z"
+   "lastOkAt": "2026-12-11T13:48:00.581Z"
   }
  ]
 }
