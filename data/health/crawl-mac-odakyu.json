@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-13T15:02:43.687Z",
+ "workflow": "crawl-mac-odakyu",
+ "only": "odakyu",
+ "targets": [
+  {
+   "op": "odakyu",
+   "label": "小田急パーキング",
+   "ok": true,
+   "n": 52,
+   "reason": null,
+   "tried": 52,
+   "noName": 0,
+   "statusCounts": {
+    "200": 52
+   },
+   "lastOkAt": "2026-12-13T15:02:43.687Z"
+  }
+ ]
+}
