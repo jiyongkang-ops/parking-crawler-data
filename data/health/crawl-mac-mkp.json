@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-13T15:26:01.250Z",
+ "workflow": "crawl-mac-mkp",
+ "only": "mkp",
+ "targets": [
+  {
+   "op": "mkp",
+   "label": "名鉄協商",
+   "ok": false,
+   "n": 0,
+   "reason": "200件取りに行って0件",
+   "kind": "parse",
+   "tried": 200,
+   "noName": 0,
+   "statusCounts": {
+    "302": 200
+   }
+  }
+ ]
+}
