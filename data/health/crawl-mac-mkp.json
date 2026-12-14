@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T07:47:14.810Z",
+ "at": "2026-12-14T09:44:42.681Z",
  "workflow": "crawl-mac-mkp",
  "only": "mkp",
  "targets": [
@@ -7,16 +7,15 @@
    "op": "mkp",
    "label": "名鉄協商",
    "ok": true,
-   "n": 42,
+   "n": 199,
    "reason": null,
-   "tried": 44,
+   "tried": 200,
    "noName": 0,
    "statusCounts": {
-    "200": 42,
-    "302": 1,
-    "network": 1
+    "200": 199,
+    "302": 1
    },
-   "lastOkAt": "2026-12-14T07:47:14.810Z"
+   "lastOkAt": "2026-12-14T09:44:42.681Z"
   }
  ]
 }
