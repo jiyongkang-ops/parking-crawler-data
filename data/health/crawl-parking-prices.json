@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T07:57:47.177Z",
+ "at": "2026-12-14T08:57:45.354Z",
  "workflow": "crawl-parking-prices",
  "only": "npc,repark",
  "targets": [
@@ -7,12 +7,12 @@
    "op": "npc",
    "label": "NPC全国 1/1",
    "ok": true,
-   "n": 1766,
+   "n": 1767,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-14T07:57:47.177Z"
+   "lastOkAt": "2026-12-14T08:57:45.354Z"
   },
   {
    "op": "repark",
@@ -24,7 +24,8 @@
    "noName": 0,
    "statusCounts": {
     "200": 748,
-    "404": 2
+    "404": 1,
+    "network": 1
    },
    "list": {
     "sitemap": 15715,
@@ -33,7 +34,7 @@
     "mapOnly": 1528,
     "mapCompleteAt": "2026-12-14T04:07:35.975Z"
    },
-   "lastOkAt": "2026-12-14T07:57:47.177Z"
+   "lastOkAt": "2026-12-14T08:57:45.354Z"
   }
  ]
 }
