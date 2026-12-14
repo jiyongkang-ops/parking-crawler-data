@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T11:37:47.497Z",
+ "at": "2026-12-14T00:38:47.258Z",
  "workflow": "crawl-times",
  "only": "times",
  "targets": [
@@ -7,14 +7,16 @@
    "op": "times",
    "label": "タイムズ",
    "ok": true,
-   "n": 900,
+   "n": 894,
    "reason": null,
-   "tried": 900,
+   "tried": 897,
    "noName": 0,
    "statusCounts": {
-    "200": 900
+    "200": 894,
+    "404": 2,
+    "network": 1
    },
-   "lastOkAt": "2026-12-13T11:37:47.497Z"
+   "lastOkAt": "2026-12-14T00:38:47.258Z"
   }
  ]
 }
