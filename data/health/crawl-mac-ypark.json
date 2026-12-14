@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T15:20:47.840Z",
+ "at": "2026-12-14T02:53:02.027Z",
  "workflow": "crawl-mac-ypark",
  "only": "ypark",
  "targets": [
@@ -7,15 +7,15 @@
    "op": "ypark",
    "label": "ユアー・パーキング",
    "ok": true,
-   "n": 318,
+   "n": 313,
    "reason": null,
-   "tried": 323,
+   "tried": 320,
    "noName": 0,
-   "skipped": 2,
+   "skipped": 7,
    "statusCounts": {
-    "200": 323
+    "200": 320
    },
-   "lastOkAt": "2026-12-13T15:20:47.840Z"
+   "lastOkAt": "2026-12-14T02:53:02.027Z"
   }
  ]
 }
