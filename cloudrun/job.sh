@@ -119,9 +119,11 @@ case "$JOB" in
     commit_push "chore: update times prices ($(stamp))" data/
     ;;
   crawl-others)
-    export CRAWL_ONLY="mkp,thepark" OUT_FILE="data/prices-others.jsonl"   # 名鉄協商（止めている）＋ザ・パーク（1日1回・約30分）
+    # ザ・パーク（1日1回・約30分）。名鉄協商は 2026-12-14 から Mac で取る（本人「取れた3社はMacから取る。私が別途指示した時に実施する」。
+    # Cloud Run の東京の出口は robots.txt が 403 のまま。Mac の台本は本人の手元の mac-crawl/run.sh・health は crawl-mac-<社>）
+    export CRAWL_ONLY="thepark" OUT_FILE="data/prices-others.jsonl"
     crawl 340 src/run.js
-    commit_push "chore: update others (mkp) prices ($(stamp))" data/
+    commit_push "chore: update others (thepark) prices ($(stamp))" data/
     ;;
   crawl-navipark)
     export CRAWL_ONLY="navipark" OUT_FILE="data/prices-navipark.jsonl"
@@ -129,10 +131,10 @@ case "$JOB" in
     commit_push "chore: update navipark prices ($(stamp))" data/
     ;;
   crawl-extra)
-    # ユアー・パーキングは 2026-12-10 本人「クラウドランにして」で戻した（11/09〜12/10 は外していた。robots.txt で断られたら、その回は打ち切る）
-    export CRAWL_ONLY="kyotech,leparc,gspark,showapark,tobupark,ypark" OUT_FILE="data/prices-extra.jsonl"
+    # ユアー・パーキングは 2026-12-14 から Mac で取る（名鉄協商と同じ。12/10〜12/13 は Cloud Run で取りに行き、robots.txt が 403 だった）
+    export CRAWL_ONLY="kyotech,leparc,gspark,showapark,tobupark" OUT_FILE="data/prices-extra.jsonl"
     crawl 340 src/run.js
-    commit_push "chore: update extra (kyotech/leparc/gspark/showapark/tobupark/ypark) prices ($(stamp))" data/
+    commit_push "chore: update extra (kyotech/leparc/gspark/showapark/tobupark) prices ($(stamp))" data/
     ;;
   crawl-ecolo)
     export CRAWL_ONLY="ecolo" OUT_FILE="data/prices-ecolo.jsonl"
@@ -145,7 +147,8 @@ case "$JOB" in
     commit_push "chore: update extra2 prices ($(stamp))" data/
     ;;
   crawl-extra3)
-    export CRAWL_ONLY="tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,odakyu,carmax,maypark,dparking" OUT_FILE="data/prices-extra3.jsonl"
+    # 小田急は 2026-12-14 から Mac で取る（名鉄協商と同じ。12/10〜12/13 は Cloud Run で取りに行き、robots.txt が 403 だった）
+    export CRAWL_ONLY="tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking" OUT_FILE="data/prices-extra3.jsonl"
     crawl 340 src/run.js
     commit_push "chore: update extra3 prices ($(stamp))" data/
     ;;

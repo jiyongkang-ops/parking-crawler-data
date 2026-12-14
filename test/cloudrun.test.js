@@ -64,12 +64,19 @@ test("手順: 巡回する社・出力のファイルはもとのワークフロ
   const only = (job) => block(job).match(/CRAWL_ONLY="([^"]+)"/)[1];
   assert.equal(only("crawl-parking-prices"), "npc,repark");
   assert.equal(only("crawl-times"), "times");
-  assert.equal(only("crawl-others"), "mkp,thepark");
+  assert.equal(only("crawl-others"), "thepark");
   assert.equal(only("crawl-tokyo"), "coinpark,parkjapan,park1st");
   assert.match(block("crawl-extra2"), /\bjqparks\b/);
-  // ユアー・パーキング（crawl-extra）・小田急（crawl-extra3）は 2026-12-10 本人「クラウドランにして」で Cloud Run の巡回に入れた
-  assert.match(only("crawl-extra"), /(^|,)ypark(,|$)/);
-  assert.match(only("crawl-extra3"), /(^|,)odakyu(,|$)/);
+  // 名鉄協商・ユアー・パーキング・小田急は 2026-12-14 から Mac で取る（本人「取れた3社はMacから取る。私が別途指示した時に実施する」）。
+  // Cloud Run のどのジョブにも入れない（東京の出口は robots.txt が 403 で、毎朝の知らせに ✕ が並んでいた）
+  for (const op of ["mkp", "ypark", "odakyu"]) {
+    for (const job of Object.keys(JOBS)) {
+      const m = block(job).match(/CRAWL_ONLY="([^"]+)"/);
+      if (m) assert.ok(!m[1].split(",").includes(op), `${job} に ${op} が入っている`);
+    }
+  }
+  assert.doesNotMatch(only("crawl-extra"), /(^|,)ypark(,|$)/);
+  assert.doesNotMatch(only("crawl-extra3"), /(^|,)odakyu(,|$)/);
   const paused = JSON.parse(fs.readFileSync(path.join(ROOT, "paused.json"), "utf8"));
   // タイムズ・名鉄協商は 2026-12-07 本人「許可は取れた」、JQパークスは 2026-12-10 本人「3件ともクラウドランで問題ないことを
   // 確認取れた」で再開（止めていない）
