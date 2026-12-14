@@ -153,17 +153,17 @@ Python なら `pandas.read_json("data/prices-ecolo.jsonl", lines=True)`。
 |---|---|---|---|
 | `crawl-parking-prices`（NPC・リパーク） | Cloud Scheduler | 毎時 | 24 |
 | `crawl-times` | 毎時の回が時間割どおりに起動 | 昼9〜14時・夕方15〜20時・夜〜朝21〜翌8時から1回ずつ（日ごとにずらす） | 3 |
-| `crawl-others`（名鉄協商・ザ・パーク） | Cloud Scheduler | 10・16・22時 | 3 |
+| `crawl-others`（ザ・パーク） | Cloud Scheduler | 10・16・22時 | 3 |
 | `crawl-npc`（NPC の満空を27分おきに11回） | Cloud Scheduler | 4・10・16・22時 | 4 |
 | `crawl-navipark` | Cloud Scheduler | 11・17・23時 | 3 |
-| `crawl-extra`（キョウテク・ル・パルク・GSパーク・ショウワパーク・TOBU PARK・ユアー・パーキング） | Cloud Scheduler | 11・23時 | 2 |
+| `crawl-extra`（キョウテク・ル・パルク・GSパーク・ショウワパーク・TOBU PARK） | Cloud Scheduler | 11・23時 | 2 |
 | `crawl-ecolo` | Cloud Scheduler | 1・13・19時 | 3 |
 | `crawl-extra2`（スペース二十四・JQパークス・パークネットほか） | Cloud Scheduler | 2・14時 | 2 |
-| `crawl-extra3`（タマパーク・近鉄不動産〈保留〉・小田急ほか） | Cloud Scheduler | 5・17時 | 2 |
+| `crawl-extra3`（タマパーク・近鉄不動産〈保留〉ほか） | Cloud Scheduler | 5・17時 | 2 |
 | `crawl-tokyo`（コインパーク・パークジャパン・Park1st.） | Cloud Scheduler | 0・12時 | 2 |
 | `crawl-carshares` | Cloud Scheduler | 3時（1巡が終わって7日たつまでは何もせず終わる） | 1 |
 | `publish`（dashboard.html・統一CSV） | Cloud Scheduler | 6時（studio-data の7:30より前） | 1 |
-| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | GitHub Actions（人が `data/ypark-inbox/` に置いたとき。2026-12-10 からは、ふだんは `crawl-extra` が取る） | ― | 置いたとき |
+| `import-ypark.yml`（ユアー・パーキングの一覧の取り込み） | GitHub Actions（人が `data/ypark-inbox/` に置いたとき。2026-12-14 からは、ふだんは Mac で取る） | ― | 置いたとき |
 
 - **止めている社**（`paused.json`・`config.js` の paused）は、場所が変わっても止めたまま。タイムズ・名鉄協商・スペース二十四・小田急に加え、
   JQパークス（2026-12-07 の回から 403）も移すときに止めた。東京から取れても、断りが解けたのか場所を変えてすり抜けたのか見分けられないため、先方の許可が出るまで止める。
@@ -171,6 +171,9 @@ Python なら `pandas.read_json("data/prices-ecolo.jsonl", lines=True)`。
   - 2026-12-07 タイムズ・名鉄協商（本人「許可は取れた」）、12-10 JQパークス・スペース二十四（本人「3件ともクラウドランで問題ないことを確認取れた」）、
     同じ日に小田急（本人「クラウドランにして」）を外した。ユアー・パーキングも同じ日に `crawl-extra` の巡回へ戻した（11/09〜12/10 は自動では取っていなかった）。
     どの社も、東京から robots.txt や一覧が 401・403 なら、その回は物件のページを取りに行かない。
+  - 2026-12-14 名鉄協商・ユアー・パーキング・小田急は Cloud Run の巡回から外した。東京の出口は robots.txt が 403 のままで、先方から「Mac からなら取ってよい」と
+    返事をもらった（本人）。本人が言ったときだけ、本人の Mac から取る（定期には回さない）。書く先は Cloud Run のときと同じ
+    `prices-others.jsonl`・`prices-extra.jsonl`・`prices-extra3.jsonl`、health は `data/health/crawl-mac-<社>.json`（朝の知らせは読まない）。
 - コインパーク・パークジャパン・Park1st. は日本の外からのアクセスを止めている（地域の制限）ので、2026-11-28 から東京の Cloud Build で取っていた（本人「東京からとって」）。
   いまは全部が東京なので、ほかと同じ1つのジョブ（`crawl-tokyo`）になった。
 - 同じジョブの回は重ならない（前の回が動いていれば終わるまで待つ。待ちの最長を過ぎたらその回はやめる）。10分以内に同じジョブが2回起動されたら、2回目はやめる。
