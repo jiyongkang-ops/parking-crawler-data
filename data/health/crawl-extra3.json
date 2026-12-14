@@ -1,7 +1,7 @@
 {
- "at": "2026-12-13T22:02:00.755Z",
+ "at": "2026-12-14T04:51:48.732Z",
  "workflow": "crawl-extra3",
- "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,odakyu,carmax,maypark,dparking",
+ "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
   {
    "op": "tamapark",
@@ -14,21 +14,20 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "anabuki",
    "label": "あなぶきパーク",
    "ok": true,
-   "n": 399,
+   "n": 400,
    "reason": null,
    "tried": 400,
    "noName": 0,
    "statusCounts": {
-    "200": 399,
-    "404": 1
+    "200": 400
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "mden",
@@ -39,7 +38,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "kintetsu",
@@ -65,21 +64,20 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
-   "ok": false,
-   "n": 0,
-   "reason": "違う物件のページが5件続けて同じ名前（「セイワパーク株式会社」）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった10件は行を書かずに次の回に取り直す（2回目の5件は時刻だけ進める）",
-   "kind": "parse",
-   "tried": 10,
+   "ok": true,
+   "n": 355,
+   "reason": null,
+   "tried": 355,
    "noName": 0,
    "statusCounts": {
-    "200": 10
+    "200": 355
    },
-   "lastOkAt": "2026-12-12T10:23:49.636Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "systempark",
@@ -92,7 +90,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "comnet",
@@ -100,12 +98,12 @@
    "ok": true,
    "n": 198,
    "reason": null,
-   "tried": 201,
-   "noName": 3,
+   "tried": 198,
+   "noName": 0,
    "statusCounts": {
-    "200": 201
+    "200": 198
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "keio",
@@ -118,32 +116,22 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
-  },
-  {
-   "op": "odakyu",
-   "label": "小田急パーキング",
-   "ok": false,
-   "n": 0,
-   "reason": "robots.txt が HTTP 403（断られている）。この回は打ち切り",
-   "kind": "blocked",
-   "tried": 0,
-   "noName": 0,
-   "statusCounts": {}
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": true,
-   "n": 276,
+   "n": 365,
    "reason": null,
    "tried": 400,
    "noName": 0,
-   "excluded": 124,
+   "excluded": 33,
    "statusCounts": {
-    "200": 400
+    "200": 398,
+    "404": 2
    },
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "maypark",
@@ -155,7 +143,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   },
   {
    "op": "dparking",
@@ -164,7 +152,7 @@
    "n": 3592,
    "reason": null,
    "cached": "2026-12-11T22:23:17.864Z",
-   "lastOkAt": "2026-12-13T22:02:00.755Z"
+   "lastOkAt": "2026-12-14T04:51:48.732Z"
   }
  ]
 }
