@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T05:37:49.596Z",
+ "at": "2026-12-15T11:37:43.417Z",
  "workflow": "crawl-npc",
  "only": "npc",
  "targets": [
@@ -12,7 +12,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -23,7 +23,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -34,7 +34,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -45,18 +45,18 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
-   "label": "NPC全国",
-   "ok": false,
-   "n": 0,
-   "reason": "fetch failed（EAI_AGAIN）",
-   "kind": "network",
+   "label": "NPC全国 6/11",
+   "ok": true,
+   "n": 1768,
+   "reason": null,
    "statusCounts": {
-    "network": 1
-   }
+    "200": 1
+   },
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -67,7 +67,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -78,7 +78,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -89,7 +89,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -100,7 +100,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   },
   {
    "op": "npc",
@@ -111,7 +111,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T05:37:49.596Z"
+   "lastOkAt": "2026-12-15T11:37:43.417Z"
   }
  ]
 }
