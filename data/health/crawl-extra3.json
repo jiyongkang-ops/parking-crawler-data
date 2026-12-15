@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T10:23:23.759Z",
+ "at": "2026-12-15T22:23:11.336Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "anabuki",
@@ -27,7 +27,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "mden",
@@ -38,7 +38,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "kintetsu",
@@ -64,21 +64,20 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
    "ok": true,
-   "n": 344,
+   "n": 347,
    "reason": null,
    "tried": 347,
    "noName": 0,
    "statusCounts": {
-    "200": 344,
-    "network": 3
+    "200": 347
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "systempark",
@@ -91,7 +90,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "comnet",
@@ -104,7 +103,7 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "keio",
@@ -117,21 +116,21 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": true,
-   "n": 376,
+   "n": 293,
    "reason": null,
    "tried": 400,
    "noName": 0,
-   "excluded": 24,
+   "excluded": 107,
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "maypark",
@@ -143,7 +142,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   },
   {
    "op": "dparking",
@@ -152,7 +151,7 @@
    "n": 3592,
    "reason": null,
    "cached": "2026-12-11T22:23:17.864Z",
-   "lastOkAt": "2026-12-15T10:23:23.759Z"
+   "lastOkAt": "2026-12-15T22:23:11.336Z"
   }
  ]
 }
