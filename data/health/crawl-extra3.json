@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T10:23:12.251Z",
+ "at": "2026-12-16T22:05:09.686Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,20 +14,21 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "anabuki",
    "label": "あなぶきパーク",
    "ok": true,
-   "n": 400,
+   "n": 399,
    "reason": null,
    "tried": 400,
    "noName": 0,
    "statusCounts": {
-    "200": 400
+    "200": 399,
+    "404": 1
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "mden",
@@ -38,7 +39,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "kintetsu",
@@ -64,7 +65,7 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "seiwapark",
@@ -77,7 +78,7 @@
    "statusCounts": {
     "200": 347
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "systempark",
@@ -90,7 +91,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "comnet",
@@ -103,7 +104,7 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "keio",
@@ -116,19 +117,24 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
-   "ok": true,
-   "n": 331,
-   "reason": null,
-   "tried": 400,
-   "noName": 0,
-   "excluded": 69,
+   "ok": false,
+   "n": 0,
+   "reason": "違う物件のページが5件続けて同じ中身（6436バイト）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった5件は行を書かずに次の回に取り直す",
+   "kind": "parse",
+   "tried": 5,
+   "noName": 5,
    "statusCounts": {
-    "200": 400
+    "200": 5
+   },
+   "list": {
+    "hits": 1170,
+    "rows": 1170,
+    "bikes": 42
    },
    "lastOkAt": "2026-12-16T10:23:12.251Z"
   },
@@ -142,7 +148,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   },
   {
    "op": "dparking",
@@ -151,7 +157,7 @@
    "n": 3592,
    "reason": null,
    "cached": "2026-12-11T22:23:17.864Z",
-   "lastOkAt": "2026-12-16T10:23:12.251Z"
+   "lastOkAt": "2026-12-16T22:05:09.686Z"
   }
  ]
 }
