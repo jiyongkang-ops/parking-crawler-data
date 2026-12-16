@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T03:55:06.924Z",
+ "at": "2026-12-16T15:58:27.887Z",
  "workflow": "crawl-extra",
  "only": "kyotech,leparc,gspark,showapark,tobupark",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 675
    },
-   "lastOkAt": "2026-12-16T03:55:06.924Z"
+   "lastOkAt": "2026-12-16T15:58:27.887Z"
   },
   {
    "op": "leparc",
@@ -27,7 +27,7 @@
    "statusCounts": {
     "200": 240
    },
-   "lastOkAt": "2026-12-16T03:55:06.924Z"
+   "lastOkAt": "2026-12-16T15:58:27.887Z"
   },
   {
    "op": "gspark",
@@ -45,7 +45,7 @@
     "failed": 0,
     "withCap": 896
    },
-   "lastOkAt": "2026-12-16T03:55:06.924Z"
+   "lastOkAt": "2026-12-16T15:58:27.887Z"
   },
   {
    "op": "showapark",
@@ -53,12 +53,12 @@
    "ok": true,
    "n": 300,
    "reason": null,
-   "tried": 300,
+   "tried": 305,
    "noName": 0,
    "statusCounts": {
-    "200": 300
+    "200": 305
    },
-   "lastOkAt": "2026-12-16T03:55:06.924Z"
+   "lastOkAt": "2026-12-16T15:58:27.887Z"
   },
   {
    "op": "tobupark",
@@ -71,7 +71,7 @@
    "statusCounts": {
     "200": 219
    },
-   "lastOkAt": "2026-12-16T03:55:06.924Z"
+   "lastOkAt": "2026-12-16T15:58:27.887Z"
   }
  ]
 }
