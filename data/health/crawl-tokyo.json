@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T16:01:19.469Z",
+ "at": "2026-12-17T03:45:06.912Z",
  "workflow": "crawl-tokyo",
  "only": "coinpark,parkjapan,park1st",
  "targets": [
@@ -7,27 +7,27 @@
    "op": "coinpark",
    "label": "コインパーク",
    "ok": true,
-   "n": 299,
+   "n": 300,
    "reason": null,
    "tried": 300,
    "noName": 0,
    "statusCounts": {
-    "200": 299,
-    "404": 1
+    "200": 300
    },
-   "lastOkAt": "2026-12-16T16:01:19.469Z"
+   "lastOkAt": "2026-12-17T03:45:06.912Z"
   },
   {
    "op": "parkjapan",
    "label": "パークジャパン",
-   "ok": true,
-   "n": 298,
-   "reason": null,
-   "tried": 300,
+   "ok": false,
+   "n": 39,
+   "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は fetch failed（UND_ERR_CONNECT_TIMEOUT））",
+   "kind": "network",
+   "tried": 47,
    "noName": 0,
-   "skipped": 2,
    "statusCounts": {
-    "200": 300
+    "200": 39,
+    "network": 8
    },
    "lastOkAt": "2026-12-16T16:01:19.469Z"
   },
@@ -42,7 +42,7 @@
    "statusCounts": {
     "200": 54
    },
-   "lastOkAt": "2026-12-16T16:01:19.469Z"
+   "lastOkAt": "2026-12-17T03:45:06.912Z"
   }
  ]
 }
