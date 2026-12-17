@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:45:06.912Z",
+ "at": "2026-12-17T15:58:00.951Z",
  "workflow": "crawl-tokyo",
  "only": "coinpark,parkjapan,park1st",
  "targets": [
@@ -14,34 +14,31 @@
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-17T03:45:06.912Z"
+   "lastOkAt": "2026-12-17T15:58:00.951Z"
   },
   {
    "op": "parkjapan",
    "label": "パークジャパン",
-   "ok": false,
-   "n": 39,
-   "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は fetch failed（UND_ERR_CONNECT_TIMEOUT））",
-   "kind": "network",
-   "tried": 47,
+   "ok": true,
+   "n": 300,
+   "reason": null,
+   "tried": 300,
    "noName": 0,
    "statusCounts": {
-    "200": 39,
-    "network": 8
+    "200": 300
    },
-   "lastOkAt": "2026-12-16T16:01:19.469Z"
+   "lastOkAt": "2026-12-17T15:58:00.951Z"
   },
   {
    "op": "park1st",
    "label": "Park1st.",
-   "ok": true,
-   "n": 54,
-   "reason": null,
-   "tried": 54,
+   "ok": false,
+   "n": 0,
+   "reason": "相手先のサイトがメンテナンス中（「メンテナンスのお知らせ」）のでこの回は見送り（原因不明）",
+   "kind": "maintenance",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 54
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-12-17T03:45:06.912Z"
   }
  ]
