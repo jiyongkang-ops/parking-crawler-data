@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T19:19:32.927Z",
+ "at": "2026-12-17T07:10:48.578Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -22,7 +22,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "parknet",
@@ -34,7 +34,7 @@
    "statusCounts": {
     "200": 109
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "mecparks",
@@ -43,10 +43,10 @@
    "n": 549,
    "reason": null,
    "pages": 98,
-   "rows": 605,
+   "rows": 604,
    "skipped": {
     "月極": 2,
-    "料金なし": 18,
+    "料金なし": 17,
     "バイク": 28,
     "駐輪場": 8
    },
@@ -60,21 +60,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 241,
+   "n": 242,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 9,
+   "skipped": 8,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "trustpark",
@@ -87,7 +87,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "fruitpark",
@@ -100,7 +100,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "izumipark",
@@ -113,7 +113,7 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "yourspark",
@@ -126,7 +126,7 @@
    "statusCounts": {
     "200": 140
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   },
   {
    "op": "keiseipark",
@@ -139,7 +139,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-16T19:19:32.927Z"
+   "lastOkAt": "2026-12-17T07:10:48.578Z"
   }
  ]
 }
