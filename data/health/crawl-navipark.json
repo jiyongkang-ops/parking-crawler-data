@@ -1,18 +1,22 @@
 {
- "at": "2026-12-17T08:52:32.907Z",
+ "at": "2026-12-17T14:11:50.326Z",
  "workflow": "crawl-navipark",
  "only": "navipark",
  "targets": [
   {
    "op": "navipark",
    "label": "ナビパーク",
-   "ok": true,
-   "n": 675,
-   "reason": null,
-   "tried": 675,
+   "ok": false,
+   "n": 0,
+   "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は メンテナンスの告知（「メンテナンスのお知らせ」））",
+   "kind": "maintenance",
+   "tried": 8,
    "noName": 0,
    "statusCounts": {
-    "200": 675
+    "200": 8
+   },
+   "movedTo": {
+    "weavesharepoint.blob.core.windows.net": 8
    },
    "lastOkAt": "2026-12-17T08:52:32.907Z"
   }
