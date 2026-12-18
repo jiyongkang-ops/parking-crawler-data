@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:24:59.255Z",
+ "at": "2026-12-18T07:07:21.646Z",
  "workflow": "crawl-others",
  "only": "thepark",
  "targets": [
@@ -9,14 +9,8 @@
    "ok": true,
    "n": 4396,
    "reason": null,
-   "mode": "map",
-   "statusCounts": {
-    "200": 195,
-    "404": 59,
-    "500": 1
-   },
-   "retried": 1,
-   "lastOkAt": "2026-12-18T01:24:59.255Z"
+   "cached": "2026-12-18",
+   "lastOkAt": "2026-12-18T07:07:21.646Z"
   }
  ]
 }
