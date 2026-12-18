@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:11:50.326Z",
+ "at": "2026-12-18T02:09:39.942Z",
  "workflow": "crawl-navipark",
  "only": "navipark",
  "targets": [
@@ -10,13 +10,13 @@
    "n": 0,
    "reason": "相手先の不調で打ち切り（8件続けて取れず。最後は メンテナンスの告知（「メンテナンスのお知らせ」））",
    "kind": "maintenance",
-   "tried": 8,
+   "tried": 16,
    "noName": 0,
    "statusCounts": {
-    "200": 8
+    "200": 16
    },
    "movedTo": {
-    "weavesharepoint.blob.core.windows.net": 8
+    "weavesharepoint.blob.core.windows.net": 16
    },
    "lastOkAt": "2026-12-17T08:52:32.907Z"
   }
