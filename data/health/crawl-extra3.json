@@ -1,33 +1,33 @@
 {
- "at": "2026-12-19T10:23:04.715Z",
+ "at": "2026-12-19T22:10:35.305Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
   {
    "op": "tamapark",
    "label": "タマパーク",
-   "ok": true,
-   "n": 200,
-   "reason": null,
-   "tried": 200,
+   "ok": false,
+   "n": 0,
+   "reason": "robots.txt に届かない（相手先の障害の可能性）のでこの回は見送り（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
+   "kind": "network",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 200
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-12-19T10:23:04.715Z"
   },
   {
    "op": "anabuki",
    "label": "あなぶきパーク",
    "ok": true,
-   "n": 400,
+   "n": 399,
    "reason": null,
    "tried": 400,
    "noName": 0,
    "statusCounts": {
-    "200": 400
+    "200": 399,
+    "404": 1
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "mden",
@@ -38,7 +38,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "kintetsu",
@@ -64,7 +64,7 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "seiwapark",
@@ -77,7 +77,7 @@
    "statusCounts": {
     "200": 347
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "systempark",
@@ -85,12 +85,12 @@
    "ok": true,
    "n": 295,
    "reason": null,
-   "tried": 295,
-   "noName": 0,
+   "tried": 296,
+   "noName": 1,
    "statusCounts": {
-    "200": 295
+    "200": 296
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "comnet",
@@ -103,7 +103,7 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "keio",
@@ -116,21 +116,21 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": true,
-   "n": 265,
+   "n": 363,
    "reason": null,
    "tried": 400,
-   "noName": 0,
-   "excluded": 135,
+   "noName": 1,
+   "excluded": 36,
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "maypark",
@@ -142,7 +142,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
    "op": "dparking",
@@ -151,7 +151,7 @@
    "n": 3591,
    "reason": null,
    "cached": "2026-12-18T22:24:05.394Z",
-   "lastOkAt": "2026-12-19T10:23:04.715Z"
+   "lastOkAt": "2026-12-19T22:10:35.305Z"
   }
  ]
 }
