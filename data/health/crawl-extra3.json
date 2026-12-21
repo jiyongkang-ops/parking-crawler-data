@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T09:48:39.578Z",
+ "at": "2026-12-21T21:46:53.672Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -26,7 +26,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "mden",
@@ -37,7 +37,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "kintetsu",
@@ -63,21 +63,18 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
    "ok": false,
    "n": 0,
-   "reason": "違う物件のページが5件続けて同じ名前（「セイワパーク株式会社」）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった9件は行を書かずに次の回に取り直す（2回目の4件は時刻だけ進める）",
-   "kind": "parse",
-   "tried": 10,
+   "reason": "robots.txt に届かない（相手先の障害の可能性）のでこの回は見送り（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
+   "kind": "network",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 9,
-    "network": 1
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-12-19T22:10:35.305Z"
   },
   {
@@ -91,7 +88,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "comnet",
@@ -99,12 +96,12 @@
    "ok": true,
    "n": 198,
    "reason": null,
-   "tried": 201,
-   "noName": 3,
+   "tried": 198,
+   "noName": 0,
    "statusCounts": {
-    "200": 201
+    "200": 198
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "keio",
@@ -117,21 +114,21 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": true,
-   "n": 372,
+   "n": 308,
    "reason": null,
    "tried": 400,
-   "noName": 1,
-   "excluded": 27,
+   "noName": 0,
+   "excluded": 92,
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "maypark",
@@ -143,7 +140,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
    "op": "dparking",
@@ -152,7 +149,7 @@
    "n": 3591,
    "reason": null,
    "cached": "2026-12-18T22:24:05.394Z",
-   "lastOkAt": "2026-12-21T09:48:39.578Z"
+   "lastOkAt": "2026-12-21T21:46:53.672Z"
   }
  ]
 }
