@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T06:54:28.167Z",
+ "at": "2026-12-22T19:11:49.485Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -22,18 +22,19 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "parknet",
    "label": "パークネット",
-   "ok": false,
-   "n": 0,
-   "reason": "robots.txt に届かない（相手先の障害の可能性）（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
-   "kind": "network",
-   "pages": 0,
-   "statusCounts": {},
-   "lastOkAt": "2026-12-21T19:01:28.149Z"
+   "ok": true,
+   "n": 385,
+   "reason": null,
+   "pages": 109,
+   "statusCounts": {
+    "200": 109
+   },
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "mecparks",
@@ -59,21 +60,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 238,
+   "n": 240,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 12,
+   "skipped": 10,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "trustpark",
@@ -86,7 +87,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "fruitpark",
@@ -99,30 +100,34 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "izumipark",
    "label": "いずみパーキング",
    "ok": true,
-   "n": 179,
+   "n": 180,
    "reason": null,
    "tried": 180,
    "noName": 0,
    "statusCounts": {
-    "200": 179,
-    "network": 1
+    "200": 180
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
-   "ok": false,
-   "n": 0,
-   "reason": "一覧: ユアーズ一覧: robots.txt に届かない（相手先の障害の可能性）（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
-   "kind": "network",
-   "lastOkAt": "2026-12-19T07:10:49.699Z"
+   "ok": true,
+   "n": 138,
+   "reason": null,
+   "tried": 140,
+   "noName": 0,
+   "statusCounts": {
+    "200": 138,
+    "502": 2
+   },
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   },
   {
    "op": "keiseipark",
@@ -135,7 +140,7 @@
    "statusCounts": {
     "200": 87
    },
-   "lastOkAt": "2026-12-22T06:54:28.167Z"
+   "lastOkAt": "2026-12-22T19:11:49.485Z"
   }
  ]
 }
