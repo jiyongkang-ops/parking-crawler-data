@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T11:37:43.526Z",
+ "at": "2026-12-22T17:37:48.048Z",
  "workflow": "crawl-npc",
  "only": "npc",
  "targets": [
@@ -7,12 +7,12 @@
    "op": "npc",
    "label": "NPC全国 2/11",
    "ok": true,
-   "n": 1770,
+   "n": 1771,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
@@ -23,7 +23,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
@@ -34,7 +34,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
@@ -45,73 +45,73 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 6/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 7/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 8/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 9/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 10/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   },
   {
    "op": "npc",
    "label": "NPC全国 11/11",
    "ok": true,
-   "n": 1771,
+   "n": 1770,
    "reason": null,
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-22T11:37:43.526Z"
+   "lastOkAt": "2026-12-22T17:37:48.048Z"
   }
  ]
 }
