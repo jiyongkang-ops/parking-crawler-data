@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T04:01:16.683Z",
+ "at": "2026-12-23T16:01:09.459Z",
  "workflow": "crawl-tokyo",
  "only": "coinpark,parkjapan,park1st",
  "targets": [
@@ -14,20 +14,21 @@
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-23T04:01:16.683Z"
+   "lastOkAt": "2026-12-23T16:01:09.459Z"
   },
   {
    "op": "parkjapan",
    "label": "パークジャパン",
    "ok": true,
-   "n": 300,
+   "n": 299,
    "reason": null,
    "tried": 300,
    "noName": 0,
+   "skipped": 1,
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-23T04:01:16.683Z"
+   "lastOkAt": "2026-12-23T16:01:09.459Z"
   },
   {
    "op": "park1st",
@@ -40,7 +41,7 @@
    "statusCounts": {
     "200": 54
    },
-   "lastOkAt": "2026-12-23T04:01:16.683Z"
+   "lastOkAt": "2026-12-23T16:01:09.459Z"
   }
  ]
 }
