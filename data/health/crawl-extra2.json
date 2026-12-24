@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:10:53.502Z",
+ "at": "2026-12-24T07:20:16.514Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -22,19 +22,25 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "parknet",
    "label": "パークネット",
    "ok": true,
-   "n": 385,
-   "reason": null,
-   "pages": 109,
+   "n": 383,
+   "reason": "取れなかった市区3",
+   "pages": 106,
+   "failedCities": [
+    "八尾市",
+    "堺市堺区",
+    "福岡市中央区"
+   ],
    "statusCounts": {
-    "200": 109
+    "200": 106,
+    "network": 3
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "mecparks",
@@ -60,21 +66,21 @@
     "failed": 0,
     "withCap": 545
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "sanpark",
    "label": "SANパーク",
    "ok": true,
-   "n": 239,
+   "n": 236,
    "reason": null,
    "tried": 250,
    "noName": 0,
-   "skipped": 11,
+   "skipped": 14,
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "trustpark",
@@ -87,7 +93,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "fruitpark",
@@ -100,7 +106,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "izumipark",
@@ -113,34 +119,34 @@
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
    "ok": true,
-   "n": 138,
+   "n": 140,
    "reason": null,
    "tried": 140,
    "noName": 0,
    "statusCounts": {
-    "200": 138,
-    "502": 2
+    "200": 140
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   },
   {
    "op": "keiseipark",
    "label": "京成パーク",
    "ok": true,
-   "n": 87,
+   "n": 85,
    "reason": null,
    "tried": 87,
    "noName": 0,
    "statusCounts": {
-    "200": 87
+    "200": 85,
+    "404": 2
    },
-   "lastOkAt": "2026-12-23T19:10:53.502Z"
+   "lastOkAt": "2026-12-24T07:20:16.514Z"
   }
  ]
 }
