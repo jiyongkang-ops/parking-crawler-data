@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T21:38:56.807Z",
+ "at": "2026-12-24T09:38:05.023Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "anabuki",
@@ -27,7 +27,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "mden",
@@ -38,7 +38,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "kintetsu",
@@ -64,7 +64,7 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "seiwapark",
@@ -89,20 +89,20 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "comnet",
    "label": "コムパーク",
    "ok": true,
-   "n": 198,
+   "n": 197,
    "reason": null,
    "tried": 198,
-   "noName": 0,
+   "noName": 1,
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "keio",
@@ -115,23 +115,15 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": false,
    "n": 0,
-   "reason": "料金の読めた物件が20件中0件（0%）で、ふだん（100%）より大きく少ない。ページの作りの変更か告知のページの見込み。この回は止め、料金の読めなかった40件は行を書かずに次の回に取り直す（2回目の20件は時刻だけ進める）",
+   "reason": "一覧: 東洋カーマックス一覧のエリアが0件（ページ構造変更の可能性）",
    "kind": "parse",
-   "tried": 40,
-   "noName": 40,
-   "statusCounts": {
-    "200": 40
-   },
-   "movedTo": {
-    "www.toyocarmax.co.jp": 40
-   },
    "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
@@ -144,7 +136,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   },
   {
    "op": "dparking",
@@ -153,7 +145,7 @@
    "n": 3591,
    "reason": null,
    "cached": "2026-12-18T22:24:05.394Z",
-   "lastOkAt": "2026-12-23T21:38:56.807Z"
+   "lastOkAt": "2026-12-24T09:38:05.023Z"
   }
  ]
 }
