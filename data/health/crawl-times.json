@@ -1,19 +1,20 @@
 {
- "at": "2026-12-24T03:07:58.846Z",
+ "at": "2026-12-24T10:38:00.833Z",
  "workflow": "crawl-times",
  "only": "times",
  "targets": [
   {
    "op": "times",
    "label": "タイムズ",
-   "ok": false,
-   "n": 0,
-   "reason": "robots.txt が HTTP 403（断られている）。この回は打ち切り",
-   "kind": "blocked",
-   "tried": 0,
+   "ok": true,
+   "n": 900,
+   "reason": null,
+   "tried": 900,
    "noName": 0,
-   "statusCounts": {},
-   "lastOkAt": "2026-12-23T22:38:14.073Z"
+   "statusCounts": {
+    "200": 900
+   },
+   "lastOkAt": "2026-12-24T10:38:00.833Z"
   }
  ]
 }
