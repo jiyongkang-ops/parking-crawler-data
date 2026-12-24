@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T09:38:05.023Z",
+ "at": "2026-12-24T21:33:57.542Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "anabuki",
@@ -27,7 +27,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "mden",
@@ -38,19 +38,15 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "kintetsu",
    "label": "近鉄不動産",
    "ok": false,
    "n": 0,
-   "reason": "保留中（2026-12-24まで）: 2026-10-21 から相手先が緊急メンテナンス中（10/27 確認・11/2 も停止中）。様子見の1件も取れなかった（robots.txt が HTTP 403（断られている）。この回は打ち切り）",
-   "kind": "maintenance",
-   "tried": 0,
-   "noName": 0,
-   "statusCounts": {},
-   "hold": "2026-12-24",
+   "reason": "一覧: kintetsu 一覧: robots.txt が HTTP 403（断られている）",
+   "kind": "blocked",
    "lastOkAt": "2026-10-21T10:07:43.409Z"
   },
   {
@@ -64,7 +60,7 @@
    "statusCounts": {
     "200": 112
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "seiwapark",
@@ -89,7 +85,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "comnet",
@@ -102,7 +98,7 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "keio",
@@ -115,7 +111,7 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "carmax",
@@ -136,7 +132,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   },
   {
    "op": "dparking",
@@ -145,7 +141,7 @@
    "n": 3591,
    "reason": null,
    "cached": "2026-12-18T22:24:05.394Z",
-   "lastOkAt": "2026-12-24T09:38:05.023Z"
+   "lastOkAt": "2026-12-24T21:33:57.542Z"
   }
  ]
 }
