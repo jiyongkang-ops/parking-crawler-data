@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T16:01:15.726Z",
+ "at": "2026-12-25T03:44:01.411Z",
  "workflow": "crawl-tokyo",
  "only": "coinpark,parkjapan,park1st",
  "targets": [
@@ -14,18 +14,19 @@
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-24T16:01:15.726Z"
+   "lastOkAt": "2026-12-25T03:44:01.411Z"
   },
   {
    "op": "parkjapan",
    "label": "パークジャパン",
-   "ok": true,
-   "n": 300,
-   "reason": null,
-   "tried": 300,
-   "noName": 0,
+   "ok": false,
+   "n": 0,
+   "reason": "料金の読めた物件が20件中0件（0%）で、ふだん（100%）より大きく少ない。ページの作りの変更か告知のページの見込み。この回は止め、料金の読めなかった20件は行を書かずに次の回に取り直す",
+   "kind": "parse",
+   "tried": 20,
+   "noName": 20,
    "statusCounts": {
-    "200": 300
+    "200": 20
    },
    "lastOkAt": "2026-12-24T16:01:15.726Z"
   },
@@ -40,7 +41,7 @@
    "statusCounts": {
     "200": 54
    },
-   "lastOkAt": "2026-12-24T16:01:15.726Z"
+   "lastOkAt": "2026-12-25T03:44:01.411Z"
   }
  ]
 }
