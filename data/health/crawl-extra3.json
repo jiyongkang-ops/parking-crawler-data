@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T10:03:11.434Z",
+ "at": "2026-12-26T21:33:47.568Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,20 +14,21 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "anabuki",
    "label": "あなぶきパーク",
    "ok": true,
-   "n": 400,
+   "n": 399,
    "reason": null,
    "tried": 400,
    "noName": 0,
    "statusCounts": {
-    "200": 400
+    "200": 399,
+    "404": 1
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "mden",
@@ -38,7 +39,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "kintetsu",
@@ -53,26 +54,25 @@
    "op": "tokyulifia",
    "label": "東急ライフィア",
    "ok": true,
-   "n": 112,
+   "n": 111,
    "reason": null,
-   "tried": 112,
+   "tried": 111,
    "noName": 0,
    "statusCounts": {
-    "200": 112
+    "200": 111
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
-   "ok": true,
-   "n": 347,
-   "reason": null,
-   "tried": 347,
+   "ok": false,
+   "n": 0,
+   "reason": "robots.txt に届かない（相手先の障害の可能性）のでこの回は見送り（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
+   "kind": "network",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 347
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-12-26T10:03:11.434Z"
   },
   {
@@ -86,7 +86,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "comnet",
@@ -99,7 +99,7 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "keio",
@@ -112,23 +112,15 @@
    "statusCounts": {
     "200": 69
    },
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "carmax",
    "label": "東洋カーマックス",
    "ok": false,
    "n": 0,
-   "reason": "料金の読めた物件が20件中0件（0%）で、ふだん（100%）より大きく少ない。ページの作りの変更か告知のページの見込み。この回は止め、料金の読めなかった40件は行を書かずに次の回に取り直す（2回目の22件は時刻だけ進める）",
+   "reason": "一覧: 東洋カーマックス一覧のエリアが0件（ページ構造変更の可能性）",
    "kind": "parse",
-   "tried": 40,
-   "noName": 40,
-   "statusCounts": {
-    "200": 40
-   },
-   "movedTo": {
-    "www.toyocarmax.co.jp": 40
-   },
    "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
   {
@@ -141,7 +133,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   },
   {
    "op": "dparking",
@@ -149,11 +141,8 @@
    "ok": true,
    "n": 3590,
    "reason": null,
-   "statusCounts": {
-    "200": 1
-   },
-   "excluded": 4936,
-   "lastOkAt": "2026-12-26T10:03:11.434Z"
+   "cached": "2026-12-26T10:03:02.701Z",
+   "lastOkAt": "2026-12-26T21:33:47.568Z"
   }
  ]
 }
