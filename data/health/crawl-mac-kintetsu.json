@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-28T16:09:44.690Z",
+ "workflow": "crawl-mac-kintetsu",
+ "only": "kintetsu",
+ "targets": [
+  {
+   "op": "kintetsu",
+   "label": "近鉄不動産",
+   "ok": false,
+   "n": 0,
+   "reason": "一覧: kintetsu: 列挙結果が0件（ページ構造変更の可能性）",
+   "kind": "parse"
+  }
+ ]
+}
