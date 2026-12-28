@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T07:10:29.817Z",
+ "at": "2026-12-28T19:10:35.105Z",
  "workflow": "crawl-extra2",
  "only": "space24,jqparks,parknet,mecparks,sanpark,trustpark,fruitpark,izumipark,yourspark,keiseipark",
  "targets": [
@@ -22,7 +22,7 @@
    "statusCounts": {
     "200": 400
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "parknet",
@@ -34,7 +34,7 @@
    "statusCounts": {
     "200": 109
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "mecparks",
@@ -60,7 +60,7 @@
     "failed": 0,
     "withCap": 544
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "sanpark",
@@ -74,7 +74,7 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "trustpark",
@@ -87,7 +87,7 @@
    "statusCounts": {
     "200": 260
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "fruitpark",
@@ -100,34 +100,35 @@
    "statusCounts": {
     "200": 250
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "izumipark",
    "label": "いずみパーキング",
    "ok": true,
-   "n": 179,
+   "n": 172,
    "reason": null,
    "tried": 180,
    "noName": 0,
-   "skipped": 1,
+   "skipped": 8,
    "statusCounts": {
     "200": 180
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "yourspark",
    "label": "ユアーズパーキング",
    "ok": true,
-   "n": 140,
+   "n": 139,
    "reason": null,
    "tried": 140,
    "noName": 0,
    "statusCounts": {
-    "200": 140
+    "200": 139,
+    "502": 1
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   },
   {
    "op": "keiseipark",
@@ -140,7 +141,7 @@
    "statusCounts": {
     "200": 85
    },
-   "lastOkAt": "2026-12-28T07:10:29.817Z"
+   "lastOkAt": "2026-12-28T19:10:35.105Z"
   }
  ]
 }
