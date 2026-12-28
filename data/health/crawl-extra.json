@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T03:55:19.866Z",
+ "at": "2026-12-28T15:43:56.717Z",
  "workflow": "crawl-extra",
  "only": "kyotech,leparc,gspark,showapark,tobupark",
  "targets": [
@@ -7,14 +7,14 @@
    "op": "kyotech",
    "label": "キョウテク",
    "ok": true,
-   "n": 674,
+   "n": 675,
    "reason": null,
-   "tried": 674,
+   "tried": 675,
    "noName": 0,
    "statusCounts": {
-    "200": 674
+    "200": 675
    },
-   "lastOkAt": "2026-12-28T03:55:19.866Z"
+   "lastOkAt": "2026-12-28T15:43:56.717Z"
   },
   {
    "op": "leparc",
@@ -27,38 +27,31 @@
    "statusCounts": {
     "200": 240
    },
-   "lastOkAt": "2026-12-28T03:55:19.866Z"
+   "lastOkAt": "2026-12-28T15:43:56.717Z"
   },
   {
    "op": "gspark",
    "label": "GSパーク全国",
-   "ok": true,
-   "n": 897,
-   "reason": null,
-   "statusCounts": {
-    "200": 118
-   },
-   "caps": {
-    "tried": 1,
-    "got": 1,
-    "unreadable": 0,
-    "failed": 0,
-    "withCap": 897
-   },
+   "ok": false,
+   "n": 0,
+   "reason": "相手先のサイトがメンテナンス中（「Webサイト一時停止のお知らせ」）",
+   "kind": "maintenance",
+   "statusCounts": {},
    "lastOkAt": "2026-12-28T03:55:19.866Z"
   },
   {
    "op": "showapark",
    "label": "ショウワパーク",
    "ok": true,
-   "n": 300,
+   "n": 298,
    "reason": null,
    "tried": 300,
    "noName": 0,
+   "skipped": 2,
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-28T03:55:19.866Z"
+   "lastOkAt": "2026-12-28T15:43:56.717Z"
   },
   {
    "op": "tobupark",
@@ -66,13 +59,13 @@
    "ok": true,
    "n": 218,
    "reason": null,
-   "tried": 221,
+   "tried": 224,
    "noName": 0,
-   "skipped": 3,
+   "skipped": 6,
    "statusCounts": {
-    "200": 221
+    "200": 224
    },
-   "lastOkAt": "2026-12-28T03:55:19.866Z"
+   "lastOkAt": "2026-12-28T15:43:56.717Z"
   }
  ]
 }
