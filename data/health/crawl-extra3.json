@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T21:38:48.812Z",
+ "at": "2026-12-28T09:10:35.496Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,20 +14,18 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "anabuki",
    "label": "あなぶきパーク",
-   "ok": true,
-   "n": 399,
-   "reason": null,
-   "tried": 400,
+   "ok": false,
+   "n": 0,
+   "reason": "相手先のサイトがメンテナンス中（「年末年始に伴うコーポレートサイト一時休止のお知らせ」）のでこの回は見送り（原因不明）",
+   "kind": "maintenance",
+   "tried": 0,
    "noName": 0,
-   "statusCounts": {
-    "200": 399,
-    "404": 1
-   },
+   "statusCounts": {},
    "lastOkAt": "2026-12-27T21:38:48.812Z"
   },
   {
@@ -39,7 +37,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "kintetsu",
@@ -61,15 +59,20 @@
    "statusCounts": {
     "200": 111
    },
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
    "ok": false,
    "n": 0,
-   "reason": "一覧: セイワパーク一覧: robots.txt に届かない（相手先の障害の可能性）（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
-   "kind": "network",
+   "reason": "違う物件のページが5件続けて同じ名前（「セイワパーク株式会社」）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった5件は行を書かずに次の回に取り直す",
+   "kind": "parse",
+   "tried": 5,
+   "noName": 0,
+   "statusCounts": {
+    "200": 5
+   },
    "lastOkAt": "2026-12-26T10:03:11.434Z"
   },
   {
@@ -83,7 +86,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "comnet",
@@ -96,18 +99,19 @@
    "statusCounts": {
     "200": 198
    },
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "keio",
    "label": "京王コインパーク",
-   "ok": true,
-   "n": 69,
-   "reason": null,
-   "tried": 69,
-   "noName": 0,
+   "ok": false,
+   "n": 0,
+   "reason": "違う物件のページが5件続けて同じ中身（4668バイト）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった5件は行を書かずに次の回に取り直す",
+   "kind": "parse",
+   "tried": 5,
+   "noName": 5,
    "statusCounts": {
-    "200": 69
+    "200": 5
    },
    "lastOkAt": "2026-12-27T21:38:48.812Z"
   },
@@ -116,15 +120,15 @@
    "label": "東洋カーマックス",
    "ok": false,
    "n": 0,
-   "reason": "料金の読めた物件が20件中0件（0%）で、ふだん（100%）より大きく少ない。ページの作りの変更か告知のページの見込み。この回は止め、料金の読めなかった38件は行を書かずに次の回に取り直す（2回目の18件は時刻だけ進める）",
+   "reason": "料金の読めた物件が20件中0件（0%）で、ふだん（100%）より大きく少ない。ページの作りの変更か告知のページの見込み。この回は止め、料金の読めなかった40件は行を書かずに次の回に取り直す（2回目の20件は時刻だけ進める）",
    "kind": "parse",
-   "tried": 38,
-   "noName": 38,
+   "tried": 40,
+   "noName": 40,
    "statusCounts": {
-    "200": 38
+    "200": 40
    },
    "movedTo": {
-    "www.toyocarmax.co.jp": 38
+    "www.toyocarmax.co.jp": 40
    },
    "lastOkAt": "2026-12-21T21:46:53.672Z"
   },
@@ -138,7 +142,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   },
   {
    "op": "dparking",
@@ -147,7 +151,7 @@
    "n": 3590,
    "reason": null,
    "cached": "2026-12-26T10:03:02.701Z",
-   "lastOkAt": "2026-12-27T21:38:48.812Z"
+   "lastOkAt": "2026-12-28T09:10:35.496Z"
   }
  ]
 }
