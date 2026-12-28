@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T11:07:38.152Z",
+ "at": "2026-12-28T12:07:41.229Z",
  "workflow": "crawl-parking-prices",
  "only": "npc,repark",
  "targets": [
@@ -12,7 +12,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-28T11:07:38.152Z"
+   "lastOkAt": "2026-12-28T12:07:41.229Z"
   },
   {
    "op": "repark",
