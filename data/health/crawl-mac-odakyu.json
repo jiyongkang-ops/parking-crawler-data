@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:35:09.579Z",
+ "at": "2026-12-28T16:39:59.769Z",
  "workflow": "crawl-mac-odakyu",
  "only": "odakyu",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 52
    },
-   "lastOkAt": "2026-12-14T02:35:09.579Z"
+   "lastOkAt": "2026-12-28T16:39:59.769Z"
   }
  ]
 }
