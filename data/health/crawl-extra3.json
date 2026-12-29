@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T21:10:03.832Z",
+ "at": "2026-12-29T09:09:52.134Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "anabuki",
@@ -37,7 +37,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "kintetsu",
@@ -59,7 +59,7 @@
    "statusCounts": {
     "200": 111
    },
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "seiwapark",
@@ -79,12 +79,12 @@
    "ok": true,
    "n": 295,
    "reason": null,
-   "tried": 296,
-   "noName": 1,
+   "tried": 295,
+   "noName": 0,
    "statusCounts": {
-    "200": 296
+    "200": 295
    },
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "comnet",
@@ -92,12 +92,12 @@
    "ok": true,
    "n": 197,
    "reason": null,
-   "tried": 198,
-   "noName": 1,
+   "tried": 201,
+   "noName": 4,
    "statusCounts": {
-    "200": 198
+    "200": 201
    },
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "keio",
@@ -140,7 +140,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   },
   {
    "op": "dparking",
@@ -149,7 +149,7 @@
    "n": 3590,
    "reason": null,
    "cached": "2026-12-26T10:03:02.701Z",
-   "lastOkAt": "2026-12-28T21:10:03.832Z"
+   "lastOkAt": "2026-12-29T09:09:52.134Z"
   }
  ]
 }
