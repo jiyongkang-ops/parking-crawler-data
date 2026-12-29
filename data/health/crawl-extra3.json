@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T09:09:52.134Z",
+ "at": "2026-12-29T21:09:20.867Z",
  "workflow": "crawl-extra3",
  "only": "tamapark,anabuki,mden,kintetsu,tokyulifia,seiwapark,systempark,comnet,keio,carmax,maypark,dparking",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 200
    },
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "anabuki",
@@ -37,7 +37,7 @@
    "statusCounts": {
     "200": 1
    },
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "kintetsu",
@@ -59,18 +59,20 @@
    "statusCounts": {
     "200": 111
    },
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "seiwapark",
    "label": "セイワパーク",
    "ok": false,
    "n": 0,
-   "reason": "robots.txt に届かない（相手先の障害の可能性）のでこの回は見送り（fetch failed（UND_ERR_CONNECT_TIMEOUT））",
-   "kind": "network",
-   "tried": 0,
+   "reason": "違う物件のページが5件続けて同じ名前（「セイワパーク株式会社」）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった10件は行を書かずに次の回に取り直す（2回目の5件は時刻だけ進める）",
+   "kind": "parse",
+   "tried": 10,
    "noName": 0,
-   "statusCounts": {},
+   "statusCounts": {
+    "200": 10
+   },
    "lastOkAt": "2026-12-26T10:03:11.434Z"
   },
   {
@@ -84,7 +86,7 @@
    "statusCounts": {
     "200": 295
    },
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "comnet",
@@ -92,25 +94,20 @@
    "ok": true,
    "n": 197,
    "reason": null,
-   "tried": 201,
-   "noName": 4,
+   "tried": 197,
+   "noName": 0,
    "statusCounts": {
-    "200": 201
+    "200": 197
    },
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "keio",
    "label": "京王コインパーク",
    "ok": false,
    "n": 0,
-   "reason": "違う物件のページが5件続けて同じ中身（4668バイト）で、料金が読めない。告知かページの作りの変更の見込み。この回は止め、料金の読めなかった10件は行を書かずに次の回に取り直す（2回目の5件は時刻だけ進める）",
+   "reason": "一覧: 京王コインパーク一覧の解析結果が0件（ページ構造変更の可能性）",
    "kind": "parse",
-   "tried": 10,
-   "noName": 10,
-   "statusCounts": {
-    "200": 10
-   },
    "lastOkAt": "2026-12-27T21:38:48.812Z"
   },
   {
@@ -140,7 +137,7 @@
     "200": 1
    },
    "excluded": 60,
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   },
   {
    "op": "dparking",
@@ -149,7 +146,7 @@
    "n": 3590,
    "reason": null,
    "cached": "2026-12-26T10:03:02.701Z",
-   "lastOkAt": "2026-12-29T09:09:52.134Z"
+   "lastOkAt": "2026-12-29T21:09:20.867Z"
   }
  ]
 }
