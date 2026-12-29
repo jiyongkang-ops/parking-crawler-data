@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T14:52:28.859Z",
+ "at": "2026-12-29T02:52:34.576Z",
  "workflow": "crawl-navipark",
  "only": "navipark",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 675
    },
-   "lastOkAt": "2026-12-28T14:52:28.859Z"
+   "lastOkAt": "2026-12-29T02:52:34.576Z"
   }
  ]
 }
