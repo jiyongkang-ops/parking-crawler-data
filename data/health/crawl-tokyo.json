@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T03:41:25.211Z",
+ "at": "2026-12-31T15:41:16.312Z",
  "workflow": "crawl-tokyo",
  "only": "coinpark,parkjapan,park1st",
  "targets": [
@@ -14,7 +14,7 @@
    "statusCounts": {
     "200": 300
    },
-   "lastOkAt": "2026-12-31T03:41:25.211Z"
+   "lastOkAt": "2026-12-31T15:41:16.312Z"
   },
   {
    "op": "parkjapan",
@@ -36,7 +36,7 @@
    "statusCounts": {
     "200": 54
    },
-   "lastOkAt": "2026-12-31T03:41:25.211Z"
+   "lastOkAt": "2026-12-31T15:41:16.312Z"
   }
  ]
 }
